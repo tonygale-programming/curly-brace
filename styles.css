@@ -656,6 +656,9 @@ select {
   right: calc(100% + var(--space-16));
   color: var(--text-faint);
   font-variant-numeric: tabular-nums;
+  /* It sits outside its line, where it has no room of its own: without this, the line's
+     "break anywhere" splits 10 into 1 above 0 */
+  white-space: nowrap;
 }
 
 .editor.is-wrapped .editor-highlight > .has-error::before {

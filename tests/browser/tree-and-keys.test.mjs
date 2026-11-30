@@ -209,3 +209,13 @@ test('Wrap: Shift+Alt+W, hidden in the tree view, and very large input', async (
   assert.equal(layout.sameHeight, true);
   assert.deepEqual(layout.lineTops, []);
 });
+
+test('Wrap: line numbers of two and more digits stay on one row', async () => {
+  const { page } = site;
+  await page.click('#sample-button');
+  await page.click('#wrap-button');
+  const numberHeights = await page.evaluate(() => [...document.getElementById('editor-highlight').children]
+    .map((line) => getComputedStyle(line, '::before').height));
+  assert.ok(numberHeights.length >= 10, `only ${numberHeights.length} lines`);
+  assert.deepEqual(numberHeights, Array(numberHeights.length).fill('20px'));
+});

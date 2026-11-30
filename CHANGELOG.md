@@ -5,7 +5,11 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 30 November 2026
 
-Releases `2026-11-30.1` and `2026-11-30.2`.
+Releases `2026-11-30.1`, `2026-11-30.2` and `2026-11-30.3`.
+
+**Fixed**
+- With Wrap on, line numbers from 10 up broke into one digit per row and overlapped the lines below.
+  They now stay on one row.
 
 **New**
 - **Wrap** (next to Text · Tree, or `⇧⌥W`) wraps long lines to the width of the field, so long strings
