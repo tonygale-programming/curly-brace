@@ -1,11 +1,12 @@
 /**
- * The status row under the field: a chip that says whether the JSON is valid, then figures about it.
+ * The status row under the field: a chip that says whether the JSON is valid, then figures about it,
+ * then where the cursor is ("Ln 12, Col 5"), as code editors show it.
  * Where an error is lives in the error card, with its "Show in input" button.
  */
 import { describeStructure } from './json-engine.js';
 
-/** @param elements { chip, label, stats } */
-export function createStatusBar({ chip, label, stats }) {
+/** @param elements { chip, label, stats, cursorPosition } */
+export function createStatusBar({ chip, label, stats, cursorPosition }) {
   function setChip(status, text) {
     chip.classList.toggle('is-valid', status === 'valid');
     chip.classList.toggle('is-invalid', status === 'invalid');
@@ -27,7 +28,13 @@ export function createStatusBar({ chip, label, stats }) {
     stats.textContent = '';
   }
 
-  return { showWaiting, showValid, showInvalid };
+  /** Shows the cursor's 1-based line and column, or hides them with null. */
+  function showCursor(location) {
+    cursorPosition.hidden = location === null;
+    if (location) cursorPosition.innerHTML = `Ln <b>${location.line}</b>, Col <b>${location.column}</b>`;
+  }
+
+  return { showWaiting, showValid, showInvalid, showCursor };
 }
 
 function buildStatsHtml(text, structure) {

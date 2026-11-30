@@ -3,6 +3,14 @@
 What changed in Curly Brace (called Brace until 17 November 2026), day by day. Newest first. Each day lists what people using the site would notice,
 then changes behind the scenes. Release versions match the `?v=` value in `index.html`.
 
+## 30 November 2026
+
+Release `2026-11-30.1`.
+
+**New**
+- The status row shows where the cursor is, as code editors do: `Ln 12, Col 5`. It follows the cursor
+  as you type, click or move with the arrow keys, and is hidden in the tree view and while the field is empty.
+
 ## 18 November 2026
 
 Release `2026-11-18.1`.

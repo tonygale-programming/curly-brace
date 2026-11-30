@@ -58,6 +58,11 @@ export function createEditor({ container, input, highlight, gutter }) {
     return input.value;
   }
 
+  /** Where the cursor is: the end of a selection that moves, as code editors count it. */
+  function getCursorOffset() {
+    return input.selectionDirection === 'backward' ? input.selectionStart : input.selectionEnd;
+  }
+
   /** True when the whole text is selected, so whatever is typed or pasted next replaces all of it. */
   function isAllSelected() {
     return input.selectionStart === 0 && input.selectionEnd === input.value.length;
@@ -109,5 +114,5 @@ export function createEditor({ container, input, highlight, gutter }) {
   input.addEventListener('input', render);
   render();
 
-  return { getText, setText, isAllSelected, markErrorLine, showPosition };
+  return { getText, getCursorOffset, setText, isAllSelected, markErrorLine, showPosition };
 }

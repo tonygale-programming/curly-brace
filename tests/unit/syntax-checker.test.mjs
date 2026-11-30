@@ -31,4 +31,7 @@ test('line and column are 1-based', () => {
   assert.deepEqual(getLineAndColumn('a\nbc\nd', 0), { line: 1, column: 1, lineStart: 0 });
   assert.deepEqual(getLineAndColumn('a\nbc\nd', 3), { line: 2, column: 2, lineStart: 2 });
   assert.deepEqual(getLineAndColumn('a\nbc\nd', 5), { line: 3, column: 1, lineStart: 5 });
+  // The cursor can sit after the last character, also on a new empty line
+  assert.deepEqual(getLineAndColumn('a\nbc', 4), { line: 2, column: 3, lineStart: 2 });
+  assert.deepEqual(getLineAndColumn('a\n', 2), { line: 2, column: 1, lineStart: 2 });
 });

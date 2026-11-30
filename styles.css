@@ -837,9 +837,18 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
-.stats b {
+.stats b,
+.cursor-position b {
   color: var(--text);
   font-weight: 500;
+}
+
+.cursor-position {
+  margin-inline-start: var(--space-8); /* with the row's gap, the same 16px as between the figures */
+  color: var(--text-muted);
+  font: 400 13px/16px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ---------- Toast ---------- */
