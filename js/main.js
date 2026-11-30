@@ -74,6 +74,7 @@ const statusBar = createStatusBar({
   chip: getElement('status-chip'),
   label: getElement('status-label'),
   stats: getElement('stats'),
+  cursorPosition: getElement('cursor-position'),
 });
 
 const treePanel = createTreePanel({
@@ -300,6 +301,23 @@ function showErrorInInput() {
 
 /* ---------- Text and Tree ---------- */
 
+/* ---------- Cursor position ---------- */
+
+let cursorFrame = null;
+
+/** "Ln, Col" in the status row, for the text view while the field has text. */
+function updateCursorPosition() {
+  cursorFrame = null;
+  const text = editor.getText();
+  const isShown = state.view === 'text' && Boolean(text.trim());
+  statusBar.showCursor(isShown ? getLineAndColumn(text, editor.getCursorOffset()) : null);
+}
+
+// Holding an arrow key moves the cursor many times a frame; counting lines once a frame is enough.
+function scheduleCursorPosition() {
+  cursorFrame ??= requestAnimationFrame(updateCursorPosition);
+}
+
 function showView(view) {
   const isTree = view === 'tree' && Boolean(state.parsed);
   state.view = isTree ? 'tree' : 'text';
@@ -310,6 +328,7 @@ function showView(view) {
   treePanel.setVisible(isTree);
   if (isTree) treePanel.show(state.parsed.data, editor.getText());
   updateButtons();
+  updateCursorPosition();
 }
 
 function toggleView() {
@@ -361,6 +380,11 @@ const SHORTCUTS = [
 
 function bindEvents() {
   elements.input.addEventListener('input', handleTyping);
+  elements.input.addEventListener('input', scheduleCursorPosition);
+  // The field's own selectionchange isn't in every browser yet; the document's is.
+  document.addEventListener('selectionchange', () => {
+    if (document.activeElement === elements.input) scheduleCursorPosition();
+  });
   elements.input.addEventListener('paste', handlePaste);
 
   elements.formatButton.addEventListener('click', () => applyAction('format'));

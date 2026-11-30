@@ -119,6 +119,45 @@ test('Show in input puts the cursor at the error', async () => {
   assert.deepEqual(cursor, { focused: 'json-input', position: 8 });
 });
 
+const cursorLabel = (page) => page.evaluate(() => {
+  const label = document.getElementById('cursor-position');
+  return label.hidden ? null : label.textContent;
+});
+
+test('the status row shows the cursor line and column, and follows it', async () => {
+  const { page } = site;
+  await typeIntoField(page, '{\n  "a": 1,\n  "b": 2\n}');
+  await page.focus('#json-input');
+  await page.evaluate(() => document.getElementById('json-input').setSelectionRange(14, 14));
+  await page.waitForTimeout(50);
+  assert.equal(await cursorLabel(page), 'Ln 3, Col 3');
+
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(50);
+  assert.equal(await cursorLabel(page), 'Ln 3, Col 4');
+
+  // Selecting backwards: the cursor is at the start of the selection
+  await page.evaluate(() => document.getElementById('json-input').setSelectionRange(2, 14, 'backward'));
+  await page.waitForTimeout(50);
+  assert.equal(await cursorLabel(page), 'Ln 2, Col 1');
+});
+
+test('the cursor position follows Format, and hides for the tree and an empty field', async () => {
+  const { page } = site;
+  await typeIntoField(page, '{"a":1}');
+  await page.click('#format-button');
+  await waitForCheck(page);
+  assert.equal(await cursorLabel(page), 'Ln 1, Col 1');
+
+  await page.click('#tree-tab');
+  assert.equal(await cursorLabel(page), null);
+  await page.click('#text-tab');
+  assert.equal(await cursorLabel(page), 'Ln 1, Col 1');
+
+  await typeIntoField(page, '');
+  assert.equal(await cursorLabel(page), null);
+});
+
 /** Pastes the way a browser does: the paste event first, then the text arrives. */
 async function paste(page, text) {
   await page.focus('#json-input');
