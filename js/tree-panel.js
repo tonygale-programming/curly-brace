@@ -31,6 +31,8 @@ export function createTreePanel(elements, { getIndent }) {
     selectedPath.textContent = '$';
     selectedValue = data;
     expandToggle.setAttribute('aria-expanded', 'false');
+    // A single value such as 42 or "text" has nothing to open
+    expandToggle.disabled = !root.querySelector('details');
   }
 
   function selectKey(event) {

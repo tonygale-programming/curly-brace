@@ -92,7 +92,7 @@ const sortMemory = createSortMemory();
 
 const state = {
   lastAction: 'format', // 'format', 'minify' or 'stringify': re-applied when Sort keys changes
-  parsed: null,         // { data, isStringified } while the field holds valid JSON
+  parsed: null,         // { data, isStringified, treeData } while the field holds valid JSON
   errorLocation: null,  // { position, line, column } while it doesn't
   view: 'text',         // 'text' or 'tree'
   fileName: DEFAULT_FILE_NAME,
@@ -124,7 +124,9 @@ function refresh() {
       editor.markErrorLine(state.errorLocation.line);
       statusBar.showInvalid();
     } else {
-      state.parsed = { data, isStringified: unwrapStringifiedJson(data) !== null };
+      // The tree shows what Stringify wrapped, like Format reads it, rather than one long string
+      const innerData = unwrapStringifiedJson(data);
+      state.parsed = { data, isStringified: innerData !== null, treeData: innerData ?? data };
       errorCard.hide();
       editor.markErrorLine(null);
       statusBar.showValid(text, data);
@@ -340,7 +342,7 @@ function showView(view) {
   elements.editor.hidden = isTree;
   elements.wrapButton.hidden = isTree; // the tree's Expand / Collapse takes its place
   treePanel.setVisible(isTree);
-  if (isTree) treePanel.show(state.parsed.data, editor.getText());
+  if (isTree) treePanel.show(state.parsed.treeData, editor.getText());
   updateButtons();
   updateCursorPosition();
 }

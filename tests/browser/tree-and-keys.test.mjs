@@ -219,3 +219,32 @@ test('Wrap: line numbers of two and more digits stay on one row', async () => {
   assert.ok(numberHeights.length >= 10, `only ${numberHeights.length} lines`);
   assert.deepEqual(numberHeights, Array(numberHeights.length).fill('20px'));
 });
+
+test('after Stringify, the tree shows the JSON inside and Expand all works', async () => {
+  const { page } = site;
+  await typeIntoField(page, '{"order": {"items": [{"sku": "KB-7720"}]}}');
+  await page.click('#stringify-button');
+  await waitForCheck(page);
+  await page.click('#tree-tab');
+  assert.equal(await page.isDisabled('#expand-toggle'), false);
+  await page.click('#expand-toggle');
+  const tree = await page.evaluate(() => ({
+    openNodes: document.querySelectorAll('#tree-root details[open]').length,
+    closedNodes: document.querySelectorAll('#tree-root details:not([open])').length,
+    hasSku: document.getElementById('tree-root').textContent.includes('KB-7720'),
+  }));
+  assert.deepEqual(tree, { openNodes: 4, closedNodes: 0, hasSku: true });
+  // The field itself still holds the stringified text
+  assert.ok((await fieldText(page)).startsWith('"{\\"order\\"'));
+});
+
+test('a single value has nothing to expand, so Expand all is disabled', async () => {
+  const { page } = site;
+  await typeIntoField(page, '"just text"');
+  await page.click('#tree-tab');
+  assert.equal(await page.isDisabled('#expand-toggle'), true);
+  await page.click('#text-tab');
+  await typeIntoField(page, '{"a": [1]}');
+  await page.click('#tree-tab');
+  assert.equal(await page.isDisabled('#expand-toggle'), false);
+});
