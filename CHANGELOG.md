@@ -5,9 +5,13 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 30 November 2026
 
-Release `2026-11-30.1`.
+Releases `2026-11-30.1` and `2026-11-30.2`.
 
 **New**
+- **Wrap** (next to Text · Tree, or `⇧⌥W`) wraps long lines to the width of the field, so long strings
+  no longer push the text far to the right. Each line keeps its number at its first row. The choice is
+  remembered, like the theme. Very large input (over 200,000 characters, already shown without colours)
+  wraps without line numbers, to keep typing fast.
 - The status row shows where the cursor is, as code editors do: `Ln 12, Col 5`. It follows the cursor
   as you type, click or move with the arrow keys, and is hidden in the tree view and while the field is empty.
 

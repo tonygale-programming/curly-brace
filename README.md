@@ -23,6 +23,7 @@ There are dozens of online JSON formatters. Curly Brace makes three promises:
 - **One field**: paste, then **Format** (2 spaces, 4 spaces or tabs), **Minify** or **Stringify** rewrite it in place; `Ctrl/⌘ + Z` goes back
 - Pasting into an empty field, or over all of its text, formats it straight away
 - Line numbers and coloured JSON in the field itself; the line with an error is marked
+- **Wrap** long lines to the field's width (remembered), and the cursor's line and column (`Ln 12, Col 5`) under the field
 - **Stringify**: turn the JSON into one escaped string (`{"a":1}` becomes `"{\"a\":1}"`), ready to paste into code, an environment variable or a request body
 - Optional key sorting, in the same order everywhere (by character code, like `jq -S`); turning it off brings the original order back
 - Validation with the exact line and column of each error, and a plain explanation
@@ -34,7 +35,7 @@ There are dozens of online JSON formatters. Curly Brace makes three promises:
 - `⌘Z` undoes every change to the field: Format, Minify, Stringify, Repair, Sample and Clear
 - Light and dark themes: a first visit follows your system setting; the theme button switches and remembers it
 - **Works offline** and can be installed as an app (in Chrome or Edge: the install icon in the address bar)
-- Keyboard shortcuts: `⇧⌥F` Format, `⇧⌥M` Minify, `⇧⌥S` Stringify, `⇧⌥R` Repair, `⇧⌥T` Text / Tree, `⌘O` Open, `⌘S` Download, `?` lists them all (`Shift+Alt` and `Ctrl` on Windows and Linux)
+- Keyboard shortcuts: `⇧⌥F` Format, `⇧⌥M` Minify, `⇧⌥S` Stringify, `⇧⌥R` Repair, `⇧⌥T` Text / Tree, `⇧⌥W` Wrap, `⌘O` Open, `⌘S` Download, `?` lists them all (`Shift+Alt` and `Ctrl` on Windows and Linux)
 
 ## Privacy
 
@@ -51,7 +52,7 @@ The page enforces this with a **Content Security Policy** (the first `<meta>` ta
 | `form-action 'none'` | No form can submit data anywhere |
 
 The two libraries and the fonts are served from this site too, so opening Curly Brace contacts no one else.
-Your settings (theme, indent, sort keys) are kept in this browser. The JSON in the field is kept
+Your settings (theme, indent, sort keys, wrap) are kept in this browser. The JSON in the field is kept
 only for the open tab, so it survives a reload but is gone when you close the tab.
 
 **Check it yourself:** open the browser's developer tools, go to the **Network** tab, reload, and use

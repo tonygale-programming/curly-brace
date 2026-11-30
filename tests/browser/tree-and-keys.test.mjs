@@ -1,7 +1,9 @@
 // The tree view and its controls, keyboard shortcuts, and the shortcuts window.
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { startSiteServer, launchChrome, openSite, fieldText, typeIntoField, compact } from './helpers.mjs';
+import {
+  startSiteServer, launchChrome, openSite, waitForCheck, fieldText, typeIntoField, compact,
+} from './helpers.mjs';
 
 let server;
 let browser;
@@ -139,4 +141,71 @@ test('the theme button switches theme and remembers it', async () => {
   assert.equal(await page.getAttribute('html', 'data-theme'), expected);
   await page.reload();
   assert.equal(await page.getAttribute('html', 'data-theme'), expected);
+});
+
+/** How the field lays out: whether it scrolls sideways, and the top of each line in the coloured copy. */
+const fieldLayout = (page) => page.evaluate(() => {
+  const editor = document.getElementById('editor');
+  const highlight = document.getElementById('editor-highlight');
+  const input = document.getElementById('json-input');
+  const highlightTop = highlight.getBoundingClientRect().top;
+  return {
+    scrollsSideways: editor.scrollWidth > editor.clientWidth,
+    // The textarea must wrap exactly like the coloured copy under it, or the caret drifts from the text
+    sameHeight: Math.abs(input.scrollHeight - highlight.offsetHeight) <= 1,
+    lineTops: [...highlight.children].map((line) => Math.round(line.getBoundingClientRect().top - highlightTop)),
+    lineNumbers: [...highlight.children].map((line) => getComputedStyle(line, '::before').content),
+  };
+});
+
+const LONG_LINE_JSON = `{\n  "short": 1,\n  "long": "${'word '.repeat(120)}",\n  "after": 2\n}`;
+
+test('Wrap wraps long lines, keeps each line number at its line, and is remembered', async () => {
+  const { page } = site;
+  await typeIntoField(page, LONG_LINE_JSON);
+  assert.equal(await page.getAttribute('#wrap-button', 'aria-pressed'), 'false');
+  const unwrapped = await fieldLayout(page);
+  assert.equal(unwrapped.scrollsSideways, true);
+  assert.deepEqual(unwrapped.lineTops, [12, 32, 52, 72, 92]);
+
+  await page.click('#wrap-button');
+  assert.equal(await page.getAttribute('#wrap-button', 'aria-pressed'), 'true');
+  const wrapped = await fieldLayout(page);
+  assert.equal(wrapped.scrollsSideways, false);
+  assert.equal(wrapped.sameHeight, true);
+  // The long third line takes several rows, so the fourth line starts lower
+  assert.ok(wrapped.lineTops[3] - wrapped.lineTops[2] >= 60, `line tops ${wrapped.lineTops}`);
+  assert.deepEqual(wrapped.lineNumbers, Array(5).fill('counter(line)'));
+
+  await page.reload();
+  assert.equal(await page.getAttribute('#wrap-button', 'aria-pressed'), 'true');
+  assert.equal((await fieldLayout(page)).scrollsSideways, false);
+});
+
+test('Wrap: Shift+Alt+W, hidden in the tree view, and very large input', async () => {
+  const { page } = site;
+  await typeIntoField(page, LONG_LINE_JSON);
+  await page.focus('#json-input');
+  await page.keyboard.press('Shift+Alt+KeyW');
+  assert.equal(await page.getAttribute('#wrap-button', 'aria-pressed'), 'true');
+
+  await page.click('#tree-tab');
+  assert.equal(await page.isVisible('#wrap-button'), false);
+  assert.equal(await page.isVisible('#expand-toggle'), true);
+  await page.click('#text-tab');
+  assert.equal(await page.isVisible('#wrap-button'), true);
+
+  // Above the colouring limit the text is uncoloured; it still wraps, without line numbers
+  const largeJson = JSON.stringify(Array.from({ length: 4000 }, (unused, index) => ({ index, text: 'x '.repeat(60) })));
+  await page.evaluate((text) => {
+    const input = document.getElementById('json-input');
+    input.value = text;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, largeJson);
+  await waitForCheck(page);
+  assert.equal(await page.evaluate(() => document.getElementById('editor').classList.contains('is-plain')), true);
+  const layout = await fieldLayout(page);
+  assert.equal(layout.scrollsSideways, false);
+  assert.equal(layout.sameHeight, true);
+  assert.deepEqual(layout.lineTops, []);
 });

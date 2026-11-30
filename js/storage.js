@@ -1,7 +1,7 @@
 /**
  * What the app remembers in this browser.
  *
- * Settings (theme, indent, sort keys) are kept between visits in localStorage.
+ * Settings (theme, indent, sort keys, wrap) are kept between visits in localStorage.
  * The JSON in the field is kept only for this tab, in sessionStorage: it survives a reload,
  * but is gone when the tab closes, so pasted secrets don't stay on the device.
  *

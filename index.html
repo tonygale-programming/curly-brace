@@ -7,7 +7,7 @@
        connect-src 'none' blocks fetch, XHR, WebSocket and beacons, so pasted JSON cannot leave
        the browser. The sha256 values allow exactly the two inline scripts below;
        scripts/release.py recalculates them, so never edit those scripts without running it. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fxTEGcTrVI+s3kcOnbm2K3PBuyizImXA8c5UPPiqBys=' 'sha256-UkkBzHAakYywzJXtq+Ve9QnYuYAXCLJeSMMOpxL14ak='; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fxTEGcTrVI+s3kcOnbm2K3PBuyizImXA8c5UPPiqBys=' 'sha256-s88jAptXVpan+GwrQj4NCuGxKK6dGePYhL1CxNhKrGc='; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 
   <title>Curly Brace JSON Formatter</title>
   <meta name="description" content="Format, validate and repair JSON in your browser. Private: nothing you paste is uploaded, and it works offline.">
@@ -18,13 +18,13 @@
   <meta property="og:title" content="Curly Brace JSON Formatter">
   <meta property="og:description" content="Format, validate and repair JSON. Private: nothing you paste leaves your browser.">
   <meta property="og:url" content="https://tonygale-programming.github.io/curly-brace/">
-  <meta property="og:image" content="https://tonygale-programming.github.io/curly-brace/icons/preview.png?v=2026-11-30.1">
+  <meta property="og:image" content="https://tonygale-programming.github.io/curly-brace/icons/preview.png?v=2026-11-30.2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Icons and installing as an app -->
-  <link rel="icon" href="icons/icon.svg?v=2026-11-30.1" type="image/svg+xml">
+  <link rel="icon" href="icons/icon.svg?v=2026-11-30.2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#e3e4e8" media="(prefers-color-scheme: light)">
@@ -46,27 +46,27 @@
   <!-- Every own file carries ?v=<release>. Browsers cache files for 10 minutes, so a new
        release needs new URLs or visitors get the new page with old styles or scripts.
        Run scripts/release.py before pushing: see "Releasing" in the README. -->
-  <link rel="stylesheet" href="styles.css?v=2026-11-30.1">
+  <link rel="stylesheet" href="styles.css?v=2026-11-30.2">
   <script type="importmap">
     {
       "imports": {
-        "./js/json-engine.js": "./js/json-engine.js?v=2026-11-30.1",
-        "./js/syntax-checker.js": "./js/syntax-checker.js?v=2026-11-30.1",
-        "./js/editor.js": "./js/editor.js?v=2026-11-30.1",
-        "./js/error-card.js": "./js/error-card.js?v=2026-11-30.1",
-        "./js/status-bar.js": "./js/status-bar.js?v=2026-11-30.1",
-        "./js/highlighter.js": "./js/highlighter.js?v=2026-11-30.1",
-        "./js/tree-panel.js": "./js/tree-panel.js?v=2026-11-30.1",
-        "./js/sort-memory.js": "./js/sort-memory.js?v=2026-11-30.1",
-        "./js/files.js": "./js/files.js?v=2026-11-30.1",
-        "./js/tree-view.js": "./js/tree-view.js?v=2026-11-30.1",
-        "./js/notifications.js": "./js/notifications.js?v=2026-11-30.1",
-        "./js/keyboard.js": "./js/keyboard.js?v=2026-11-30.1",
-        "./js/download.js": "./js/download.js?v=2026-11-30.1",
-        "./js/storage.js": "./js/storage.js?v=2026-11-30.1",
-        "./js/html.js": "./js/html.js?v=2026-11-30.1",
-        "./js/theme.js": "./js/theme.js?v=2026-11-30.1",
-        "./js/offline.js": "./js/offline.js?v=2026-11-30.1"
+        "./js/json-engine.js": "./js/json-engine.js?v=2026-11-30.2",
+        "./js/syntax-checker.js": "./js/syntax-checker.js?v=2026-11-30.2",
+        "./js/editor.js": "./js/editor.js?v=2026-11-30.2",
+        "./js/error-card.js": "./js/error-card.js?v=2026-11-30.2",
+        "./js/status-bar.js": "./js/status-bar.js?v=2026-11-30.2",
+        "./js/highlighter.js": "./js/highlighter.js?v=2026-11-30.2",
+        "./js/tree-panel.js": "./js/tree-panel.js?v=2026-11-30.2",
+        "./js/sort-memory.js": "./js/sort-memory.js?v=2026-11-30.2",
+        "./js/files.js": "./js/files.js?v=2026-11-30.2",
+        "./js/tree-view.js": "./js/tree-view.js?v=2026-11-30.2",
+        "./js/notifications.js": "./js/notifications.js?v=2026-11-30.2",
+        "./js/keyboard.js": "./js/keyboard.js?v=2026-11-30.2",
+        "./js/download.js": "./js/download.js?v=2026-11-30.2",
+        "./js/storage.js": "./js/storage.js?v=2026-11-30.2",
+        "./js/html.js": "./js/html.js?v=2026-11-30.2",
+        "./js/theme.js": "./js/theme.js?v=2026-11-30.2",
+        "./js/offline.js": "./js/offline.js?v=2026-11-30.2"
       }
     }
   </script>
@@ -114,6 +114,7 @@
         <button type="button" role="tab" id="text-tab" aria-selected="true" aria-controls="editor">Text</button>
         <button type="button" role="tab" id="tree-tab" aria-selected="false" aria-controls="tree-view">Tree</button>
       </div>
+      <button type="button" id="wrap-button" aria-pressed="false" title="Wrap long lines to the width of the field"><svg class="icon when-off" viewBox="0 0 24 24" aria-hidden="true" data-lucide="wrap-text"><path d="M3 6h18"/><path d="M3 12h15a3 3 0 1 1 0 6h-4"/><path d="m16 16-2 2 2 2"/><path d="M3 18h7"/></svg><svg class="icon when-on" viewBox="0 0 24 24" aria-hidden="true" data-lucide="circle-check"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Wrap</button>
       <button type="button" id="expand-toggle" aria-expanded="false" hidden><svg class="icon when-collapsed" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="icon when-expanded" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span class="when-collapsed">Expand all</span><span class="when-expanded">Collapse all</span></button>
       <span class="toolbar-gap"></span>
       <button type="button" id="repair-button"
@@ -181,6 +182,6 @@
     integrity="sha384-ctyn1nJHmrUzPGMF/9OFj4kWb28qMVVUo8mxOFFsucMChxe5/pHDOpj/EKKPzQOG"></script>
 
   <!-- App code. Modules run after the page and the libraries above have loaded. -->
-  <script type="module" src="js/main.js?v=2026-11-30.1"></script>
+  <script type="module" src="js/main.js?v=2026-11-30.2"></script>
 </body>
 </html>
