@@ -1,6 +1,6 @@
 /**
  * The one field: a transparent textarea laid over a coloured copy of the same text,
- * with line numbers on the left.
+ * with line numbers on the left. Long lines run on to the right, or wrap to the field's width.
  *
  * Why two layers: a textarea can't colour its text, and a full code editor would be a large
  * library. Both layers use the same font, size and line height and share one grid cell, so every
@@ -108,11 +108,22 @@ export function createEditor({ container, input, highlight, gutter }) {
     input.focus({ preventScroll: true });
     input.setSelectionRange(position, Math.min(position + 1, input.value.length));
     const lineHeight = parseFloat(getComputedStyle(input).lineHeight) || 20;
-    container.scrollTop = Math.max(0, (lineNumber - 1 - LINES_SHOWN_ABOVE_ERROR) * lineHeight);
+    // Wrapped lines can be several rows tall, so ask the coloured copy where the line starts
+    const lineElement = highlight.children[lineNumber - 1];
+    const rowsAbove = lineElement
+      ? (lineElement.getBoundingClientRect().top - highlight.firstElementChild.getBoundingClientRect().top) / lineHeight
+      : lineNumber - 1;
+    container.scrollTop = Math.max(0, (rowsAbove - LINES_SHOWN_ABOVE_ERROR) * lineHeight);
+  }
+
+  /** Wraps long lines to the field's width, or lets them run on to the right. */
+  function setWrapped(isWrapped) {
+    container.classList.toggle('is-wrapped', isWrapped);
+    container.scrollLeft = 0;
   }
 
   input.addEventListener('input', render);
   render();
 
-  return { getText, getCursorOffset, setText, isAllSelected, markErrorLine, showPosition };
+  return { getText, getCursorOffset, setText, isAllSelected, markErrorLine, showPosition, setWrapped };
 }

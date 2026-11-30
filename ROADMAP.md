@@ -21,7 +21,6 @@ Each is small (S = an hour or two, M = about a day).
 | Idea | Why it helps | How, simply | Size |
 |---|---|---|---|
 | **Remember the output mode** | Someone who always minifies has to click Minify every visit | Remember the last of Format / Minify for paste and open, like the indent setting | S |
-| **Wrap long lines** | Long string values push the text far to the right | A "Wrap" toggle next to Text · Tree; remembered like the theme | S |
 | **Expand to level 1, 2, 3** | "Expand all" on big data is too much; "Collapse all" is too little | Give the Expand / Collapse button a small menu: 1 · 2 · 3 · All | S |
 | **Keyboard navigation** | Moving through the tree with the mouse only is slow | Arrow keys in the tree (open, close, next, previous) and between Text · Tree | M |
 | **Text size** | Small screens and presentations need bigger code text | `A−` / `A+` changes one CSS variable for code size; remembered like the theme | S |
@@ -40,7 +39,7 @@ Parsing in a Web Worker and drawing only the visible lines would lift the limit.
 
 ## Done
 
-Built (see CHANGELOG.md): Cursor position in the status row, Download as file, Copy a value from the tree, Drop a file anywhere, Keyboard shortcuts and their list, "Show in input" for errors, one Expand / Collapse button, Stringify. `⌘Z` undoes Clear, Sample and Repair, so toasts need no Undo button. Input / Result tabs on phones are no longer needed, because there is only one field.
+Built (see CHANGELOG.md): Cursor position in the status row, Wrap long lines, Download as file, Copy a value from the tree, Drop a file anywhere, Keyboard shortcuts and their list, "Show in input" for errors, one Expand / Collapse button, Stringify. `⌘Z` undoes Clear, Sample and Repair, so toasts need no Undo button. Input / Result tabs on phones are no longer needed, because there is only one field.
 
 ## Phase 2: messy real-world JSON
 

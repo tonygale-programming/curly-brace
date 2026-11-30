@@ -41,6 +41,7 @@ const elements = {
   stringifyButton: getElement('stringify-button'),
   indentSelect: getElement('indent-select'),
   sortKeysButton: getElement('sort-keys-button'),
+  wrapButton: getElement('wrap-button'),
   sampleButton: getElement('sample-button'),
   repairButton: getElement('repair-button'),
   clearButton: getElement('clear-button'),
@@ -205,6 +206,18 @@ function applyAction(action) {
   if (isSorting) sortMemory.afterSorting(output);
 }
 
+/** Wraps long lines to the field's width; remembered like the theme. */
+function setWrapping(isOn) {
+  elements.wrapButton.setAttribute('aria-pressed', String(isOn));
+  editor.setWrapped(isOn);
+}
+
+function toggleWrapping() {
+  const isOn = elements.wrapButton.getAttribute('aria-pressed') !== 'true';
+  setWrapping(isOn);
+  saveSetting('wrap', isOn ? '1' : '');
+}
+
 function changeIndent() {
   saveSetting('indent', elements.indentSelect.value);
   if (state.parsed) applyAction('format');
@@ -325,6 +338,7 @@ function showView(view) {
   elements.textTab.setAttribute('aria-selected', String(!isTree));
   elements.treeTab.setAttribute('aria-selected', String(isTree));
   elements.editor.hidden = isTree;
+  elements.wrapButton.hidden = isTree; // the tree's Expand / Collapse takes its place
   treePanel.setVisible(isTree);
   if (isTree) treePanel.show(state.parsed.data, editor.getText());
   updateButtons();
@@ -350,7 +364,7 @@ function copyField() {
 
 /** Presses a button the way a click would, so a shortcut does nothing while its button is disabled. */
 function press(button) {
-  if (!button.disabled) button.click();
+  if (!button.disabled && !button.hidden) button.click();
 }
 
 /* The one list of shortcuts: it drives the keys, the shortcuts window and the button tooltips. */
@@ -371,6 +385,8 @@ const SHORTCUTS = [
     keys: [{ command: true, key: 'S', code: 'KeyS' }] },
   { group: 'View', label: 'Switch Text / Tree', run: toggleView,
     keys: [{ shift: true, option: true, key: 'T', code: 'KeyT' }] },
+  { group: 'View', label: 'Wrap long lines', button: elements.wrapButton, run: () => press(elements.wrapButton),
+    keys: [{ shift: true, option: true, key: 'W', code: 'KeyW' }] },
   { group: 'View', label: 'Show shortcuts', button: elements.shortcutsButton,
     run: () => elements.shortcutsDialog.showModal(), notWhileTyping: true,
     keys: [{ key: '?', character: '?' }] },
@@ -392,6 +408,7 @@ function bindEvents() {
   elements.stringifyButton.addEventListener('click', () => applyAction('stringify'));
   elements.indentSelect.addEventListener('change', changeIndent);
   elements.sortKeysButton.addEventListener('click', toggleSortKeys);
+  elements.wrapButton.addEventListener('click', toggleWrapping);
 
   elements.fileInput.addEventListener('change', () => {
     openFile(elements.fileInput.files[0]);
@@ -427,6 +444,7 @@ function restorePreferences() {
   const indentChoices = [...elements.indentSelect.options].map((option) => option.value);
   if (indentChoices.includes(savedIndent)) elements.indentSelect.value = savedIndent;
   elements.sortKeysButton.setAttribute('aria-pressed', String(loadSetting('sort') === '1'));
+  setWrapping(loadSetting('wrap') === '1');
 }
 
 /** A reload keeps the field's text (for this tab only); a new tab starts with the sample. */

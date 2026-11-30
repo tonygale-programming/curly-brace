@@ -621,6 +621,48 @@ select {
   color: var(--text-faint);
 }
 
+/* Wrap: long lines wrap to the field's width, in the textarea and the coloured copy alike.
+   A wrapped line can be several rows tall, so the line-number column can't line up with it;
+   instead each line of the coloured copy draws its own number, in the column, at the top of the line.
+   Very large input has no coloured lines, so wrapped it has no numbers: one element per line
+   made typing three times slower. */
+.editor.is-wrapped .editor-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.editor.is-wrapped .editor-highlight,
+.editor.is-wrapped .editor-input {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.editor.is-wrapped .editor-gutter {
+  visibility: hidden;
+}
+
+.editor.is-wrapped .editor-highlight {
+  counter-reset: line;
+}
+
+.editor.is-wrapped .editor-highlight > span {
+  position: relative;
+  counter-increment: line;
+}
+
+/* Right-aligned where the column's numbers end: the column's 8px padding plus the text's 8px */
+.editor.is-wrapped .editor-highlight > span::before {
+  content: counter(line);
+  position: absolute;
+  right: calc(100% + var(--space-16));
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.editor.is-wrapped .editor-highlight > .has-error::before {
+  color: var(--danger);
+  font-weight: 600;
+}
+
 /* Very large input: no colours, the textarea shows its own text */
 .editor.is-plain .editor-input {
   color: var(--text);
