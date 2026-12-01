@@ -30,6 +30,8 @@ There are dozens of online JSON formatters. Curly Brace makes three promises:
 - **Repair**: fixes trailing commas, single quotes, comments, unquoted keys, missing commas, Python-style `True`/`None` and more (undo with `Ctrl/⌘ + Z`)
 - **Exact numbers**: large IDs like `12345678901234567890` and values like `129.0` stay exactly as written instead of being rounded
 - Catches duplicate keys with conflicting values, which most tools accept silently
+- **JSON Lines** (one record per line, as in logs and `.jsonl` / `.ndjson` files): Format indents each record, Minify puts each back on one line, the tree lists the records, and an error names the broken line; Repair fixes only the broken records
+- **Notices secrets**: when the field holds an AWS access key, a GitHub token, a private key or a JWT, the status row says so, calmly, and that it stays on this device
 - Tree view; click a key to copy its path (for example `$.order.items[0].sku`) or its value
 - Open a file (up to 10 MB) or drop it anywhere on the page; **Download** the result as `curly-brace.json` (or the opened file's name), or **Copy** it
 - `⌘Z` undoes every change to the field: Format, Minify, Stringify, Repair, Sample and Clear
@@ -69,10 +71,12 @@ manifest.webmanifest    lets browsers install Curly Brace as an app
 js/
   main.js               entry point: the field's state, Format / Minify / Stringify, and the controls
   json-engine.js        parse, format, sort and repair JSON (wraps the two libraries)
+  json-lines.js         JSON Lines: read, write and repair one record per line
+  secret-detector.js    notices keys and tokens in the field, for the note in the status row
   syntax-checker.js     finds the first syntax error and explains it in plain words
   editor.js             the one field: line numbers and coloured JSON under a transparent textarea
   error-card.js         the card that explains an error, at the bottom of the field
-  status-bar.js         the Valid / Invalid chip and the figures under the field
+  status-bar.js         the Valid / Invalid chip, the figures and the secret note under the field
   highlighter.js        colours one line of JSON
   tree-view.js          draws the collapsible tree and builds key paths
   tree-panel.js         the tree's controls: selecting a key, Copy path / value, Expand / Collapse
@@ -92,7 +96,7 @@ scripts/
   release.py            prepares and checks a release (see Releasing)
   preview-image.html    source of icons/preview.png
 tests/
-  unit/                 the JSON engine, syntax checker and highlighter, in plain Node
+  unit/                 the JSON engine, JSON Lines, secret detector, syntax checker and highlighter, in plain Node
   browser/              the whole page in Chrome: editing, tree, shortcuts, privacy, offline
 .github/workflows/      runs the release check and all tests on every push
 ```
@@ -150,6 +154,7 @@ cd tests/browser && npm install && npm test
 
 If Chrome is not in the usual place, set `CHROME_PATH` to the Chrome program.
 To redraw the link preview image after changing `scripts/preview-image.html`: `npm run preview-image` in the same folder.
+To redraw the installed-app icons after changing `icons/icon.svg`: `npm run icons`.
 
 ## Code style
 

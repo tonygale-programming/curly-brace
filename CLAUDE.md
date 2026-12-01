@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript modules, no build step, no server.
 - `ROADMAP.md` holds the ideas waiting to be built, the rules for accepting ideas, and the "Not doing" list.
 - `CHANGELOG.md` is the day-by-day history. Add an entry for every release.
 - The look follows Tony's design system: https://claude.ai/artifact/G2fKVhvYDpQxE6Rzz2rTHh
-  (it still shows an earlier look; the decisions below win).
+  (synced with the live app on 1 December 2026; if they differ, the decisions below win).
 - Called "Brace" until 17 November 2026. Settings saved under the old `brace:` keys are moved on start.
 
 ## Tony's design decisions (these override the design system)

@@ -781,8 +781,11 @@ select {
   white-space: nowrap;
 }
 
-/* The highlight is wider than the text, without moving the text */
+/* The highlight is wider than the text, without moving the text.
+   position: relative keeps the key above the turned arrow, which overlaps short keys such as $ or 0:
+   without it, a click in the middle of those keys opened or closed the node instead of selecting the key. */
 .tree-key {
+  position: relative;
   margin: 0 calc(-1 * var(--space-4));
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-small);
@@ -894,6 +897,16 @@ select {
   font: 400 13px/16px var(--font-ui);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* A calm note when the field holds a key or token: it stays on this device */
+.secret-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-inline-start: var(--space-8);
+  color: var(--text-muted);
+  font: 400 13px/16px var(--font-ui);
 }
 
 /* ---------- Toast ---------- */

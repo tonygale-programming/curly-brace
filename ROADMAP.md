@@ -27,9 +27,6 @@ Each is small (S = an hour or two, M = about a day).
 
 ## Housekeeping
 
-- **Sync the design system artifact** with what is live: one field, Lucide 16px icons, the olive dark-mode
-  accent, plain toasts, borderless header buttons, the Curly Brace name and the new tab icon.
-- **Match the installed-app icons** to the new tab icon (kept as they are for now).
 - Still to decide: a "Buy me a coffee" link, and Roboto versus IBM Plex.
 
 ## Bigger: large files
@@ -39,13 +36,11 @@ Parsing in a Web Worker and drawing only the visible lines would lift the limit.
 
 ## Done
 
-Built (see CHANGELOG.md): Cursor position in the status row, Wrap long lines, Download as file, Copy a value from the tree, Drop a file anywhere, Keyboard shortcuts and their list, "Show in input" for errors, one Expand / Collapse button, Stringify. `⌘Z` undoes Clear, Sample and Repair, so toasts need no Undo button. Input / Result tabs on phones are no longer needed, because there is only one field.
+Built (see CHANGELOG.md): JSON Lines, Secret detection, design system synced with the live app, installed-app icons matching the tab icon, Cursor position in the status row, Wrap long lines, Download as file, Copy a value from the tree, Drop a file anywhere, Keyboard shortcuts and their list, "Show in input" for errors, one Expand / Collapse button, Stringify. `⌘Z` undoes Clear, Sample and Repair, so toasts need no Undo button. Input / Result tabs on phones are no longer needed, because there is only one field.
 
 ## Phase 2: messy real-world JSON
 
 - **JSON inside a string**: Format already unwraps what Stringify made; still to do: JSON strings nested inside values
-- **JSON Lines**: one JSON object per line (common in logs); format each line, show errors per line
-- **Secret detection**: notice AWS keys, GitHub tokens, private keys and JWTs, and show a calm note that they stay on this device
 - **Search in the tree**: a filter box that shows only matching keys and values
 - **Value previews**: dates as readable text, colour swatches, clickable URLs
 

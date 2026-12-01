@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test --test-concurrency=1 *.test.mjs",
-    "preview-image": "node render-preview.mjs"
+    "preview-image": "node render-preview.mjs",
+    "icons": "node render-icons.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.64.1"

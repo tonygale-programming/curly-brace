@@ -1,12 +1,13 @@
 /**
  * The status row under the field: a chip that says whether the JSON is valid, then figures about it,
- * then where the cursor is ("Ln 12, Col 5"), as code editors show it.
- * Where an error is lives in the error card, with its "Show in input" button.
+ * then where the cursor is ("Ln 12, Col 5"), as code editors show it, and a calm note when the text
+ * holds a secret. Where an error is lives in the error card, with its "Show in input" button.
  */
 import { describeStructure } from './json-engine.js';
+import { describeSecrets } from './secret-detector.js';
 
-/** @param elements { chip, label, stats, cursorPosition } */
-export function createStatusBar({ chip, label, stats, cursorPosition }) {
+/** @param elements { chip, label, stats, cursorPosition, secretNote, secretNoteText } */
+export function createStatusBar({ chip, label, stats, cursorPosition, secretNote, secretNoteText }) {
   function setChip(status, text) {
     chip.classList.toggle('is-valid', status === 'valid');
     chip.classList.toggle('is-invalid', status === 'invalid');
@@ -18,15 +19,27 @@ export function createStatusBar({ chip, label, stats, cursorPosition }) {
     stats.textContent = '';
   }
 
-  /** The size is the field's text; the counts describe data (for Stringify's output, the JSON inside). */
-  function showValid(text, data) {
-    setChip('valid', 'Valid JSON');
-    stats.innerHTML = buildStatsHtml(text, describeStructure(data));
+  /**
+   * The size is the field's text; the counts describe data (for Stringify's output, the JSON inside).
+   * For JSON Lines, data is the list of records: the counts add up the records, without the list.
+   */
+  function showValid(text, data, { isJsonLines = false } = {}) {
+    setChip('valid', isJsonLines ? 'Valid JSON Lines' : 'Valid JSON');
+    const structure = describeStructure(data);
+    stats.innerHTML = isJsonLines
+      ? buildStatsHtml(text, { ...structure, valueCount: structure.valueCount - 1, maxDepth: structure.maxDepth - 1 }, data.length)
+      : buildStatsHtml(text, structure);
   }
 
-  function showInvalid() {
-    setChip('invalid', 'Invalid JSON');
+  function showInvalid({ isJsonLines = false } = {}) {
+    setChip('invalid', isJsonLines ? 'Invalid JSON Lines' : 'Invalid JSON');
     stats.textContent = '';
+  }
+
+  /** @param kinds what findSecrets found, for example ['a JWT']; none hides the note */
+  function showSecrets(kinds) {
+    secretNote.hidden = kinds.length === 0;
+    secretNoteText.textContent = describeSecrets(kinds);
   }
 
   /** Shows the cursor's 1-based line and column, or hides them with null. */
@@ -35,13 +48,15 @@ export function createStatusBar({ chip, label, stats, cursorPosition }) {
     if (location) cursorPosition.innerHTML = `Ln <b>${location.line}</b>, Col <b>${location.column}</b>`;
   }
 
-  return { showWaiting, showValid, showInvalid, showCursor };
+  return { showWaiting, showValid, showInvalid, showCursor, showSecrets };
 }
 
-function buildStatsHtml(text, structure) {
+/** @param [recordCount] the number of records, for JSON Lines */
+function buildStatsHtml(text, structure, recordCount) {
   const { valueCount, maxDepth, preservedNumberCount } = structure;
   const items = [
     `<b>${formatBytes(byteLength(text))}</b>`,
+    ...(recordCount === undefined ? [] : [`<b>${recordCount.toLocaleString()}</b> records`]),
     `<b>${valueCount.toLocaleString()}</b> ${valueCount === 1 ? 'value' : 'values'}`,
     `Depth <b>${maxDepth}</b>`,
   ];

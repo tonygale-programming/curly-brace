@@ -5,15 +5,32 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 1 December 2026
 
-Releases `2026-12-01.1` to `2026-12-01.2`.
+Releases `2026-12-01.1` to `2026-12-01.3`.
+
+**New**
+- **JSON Lines**: text with one JSON record per line, as in logs and `.jsonl` files, is valid
+  ("Valid JSON Lines", with the number of records). Format indents each record and leaves a blank line
+  between them; Minify puts each back on one line; Sort keys sorts each record; the tree lists the records.
+  A broken record shows its own line in the error card, and Repair fixes only the broken records instead
+  of turning everything into one array. Stringify is off, since one string can't hold several records.
+- **Secret note**: when the field holds an AWS access key, a GitHub token, a private key or a JWT, the status
+  row says so, for example "Contains a GitHub token. It stays on this device."
+- The installed-app icons (home screen, dock) now match the tab icon: the yellow circle with its outline.
 
 **Fixed**
+- In the tree, a click in the middle of a short key such as `$` or `0` opened or closed the node
+  instead of selecting the key: the turned arrow covered it.
 - After Stringify, the tree view showed one long string, so Expand all did nothing. The tree now shows
   the JSON inside, as Format reads it; the field keeps the stringified text.
 - When the tree has nothing to open (a single value such as `42` or `"text"`), Expand all is disabled
   instead of changing its label and doing nothing.
 - After Stringify, the status row counted the one string ("1 values, Depth 1"). It now counts the
   JSON inside, like the tree; the size is still the field's text. A single value reads "1 value".
+
+**Behind the scenes**
+- The design system artifact is re-synced with the live app: tokens, IBM Plex, the 21 Lucide icons,
+  and every component preview made from the running page's markup.
+- `npm run icons` in `tests/browser` redraws the installed-app icons from `icons/icon.svg`.
 
 ## 30 November 2026
 

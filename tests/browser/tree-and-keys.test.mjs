@@ -266,3 +266,15 @@ test('a single value has nothing to expand, so Expand all is disabled', async ()
   await page.click('#tree-tab');
   assert.equal(await page.isDisabled('#expand-toggle'), false);
 });
+
+test('short keys such as $ and 0 select when clicked in the middle, instead of opening or closing', async () => {
+  const { page } = site;
+  await typeIntoField(page, '[{"b": 1}, {"d": 3}]');
+  await page.click('#tree-tab');
+  // A plain click lands in the middle of the key, where the turned arrow used to cover it
+  await page.click('#tree-root .tree-key.array-index:text-is("0")', { timeout: 2000 });
+  assert.equal(await page.textContent('#selected-path'), '$[0]');
+  assert.equal(await page.evaluate(() => document.querySelector('summary[data-path="$[0]"]').parentElement.open), true);
+  await page.click('#tree-root .tree-key:text-is("$")', { timeout: 2000 });
+  assert.equal(await page.textContent('#selected-path'), '$');
+});

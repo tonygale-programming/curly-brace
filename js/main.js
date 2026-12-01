@@ -8,6 +8,8 @@
 import {
   readJson, stringifyJson, stringifyAsEscapedString, unwrapStringifiedJson, sortKeysDeep, repairJson, canRepair,
 } from './json-engine.js';
+import { readJsonLines, writeJsonLines, repairJsonLines } from './json-lines.js';
+import { findSecrets } from './secret-detector.js';
 import { getLineAndColumn } from './syntax-checker.js';
 import { createEditor } from './editor.js';
 import { createErrorCard } from './error-card.js';
@@ -76,6 +78,8 @@ const statusBar = createStatusBar({
   label: getElement('status-label'),
   stats: getElement('stats'),
   cursorPosition: getElement('cursor-position'),
+  secretNote: getElement('secret-note'),
+  secretNoteText: getElement('secret-note-text'),
 });
 
 const treePanel = createTreePanel({
@@ -92,8 +96,9 @@ const sortMemory = createSortMemory();
 
 const state = {
   lastAction: 'format', // 'format', 'minify' or 'stringify': re-applied when Sort keys changes
-  parsed: null,         // { data, isStringified, treeData } while the field holds valid JSON
+  parsed: null,         // { data, isStringified, isJsonLines, treeData } while the field holds valid JSON or JSON Lines
   errorLocation: null,  // { position, line, column } while it doesn't
+  isBrokenJsonLines: false, // the error is in one record of JSON Lines, so Repair fixes records one by one
   view: 'text',         // 'text' or 'tree'
   fileName: DEFAULT_FILE_NAME,
 };
@@ -112,6 +117,7 @@ function refresh() {
   const text = getFieldText();
   state.parsed = null;
   state.errorLocation = null;
+  state.isBrokenJsonLines = false;
 
   if (!text.trim()) {
     statusBar.showWaiting();
@@ -119,19 +125,30 @@ function refresh() {
     editor.markErrorLine(null);
   } else {
     const { data, error } = readJson(text);
-    if (error) {
-      state.errorLocation = errorCard.show(text, error, { canRepair: canRepair && error.repairable });
-      editor.markErrorLine(state.errorLocation.line);
-      statusBar.showInvalid();
-    } else {
+    // Text that is not one JSON value may be JSON Lines: one record per line, as in logs
+    const jsonLines = error ? readJsonLines(text) : null;
+
+    if (!error) {
       // The tree shows what Stringify wrapped, like Format reads it, rather than one long string
       const innerData = unwrapStringifiedJson(data);
-      state.parsed = { data, isStringified: innerData !== null, treeData: innerData ?? data };
+      state.parsed = { data, isStringified: innerData !== null, isJsonLines: false, treeData: innerData ?? data };
+    } else if (jsonLines?.records) {
+      state.parsed = { data: jsonLines.records, isStringified: false, isJsonLines: true, treeData: jsonLines.records };
+    }
+
+    if (state.parsed) {
       errorCard.hide();
       editor.markErrorLine(null);
-      statusBar.showValid(text, state.parsed.treeData);
+      statusBar.showValid(text, state.parsed.treeData, { isJsonLines: state.parsed.isJsonLines });
+    } else {
+      const shownError = jsonLines?.error ?? error;
+      state.isBrokenJsonLines = Boolean(jsonLines?.error);
+      state.errorLocation = errorCard.show(text, shownError, { canRepair: canRepair && shownError.repairable });
+      editor.markErrorLine(state.errorLocation.line);
+      statusBar.showInvalid({ isJsonLines: state.isBrokenJsonLines });
     }
   }
+  statusBar.showSecrets(findSecrets(text));
 
   // Leave the tree if the JSON stopped being valid; otherwise this redraws it for the new text
   showView(state.view === 'tree' && state.parsed ? 'tree' : 'text');
@@ -148,8 +165,9 @@ function updateButtons() {
   for (const button of [elements.downloadButton, elements.copyButton, elements.treeTab]) button.disabled = !isValid;
   elements.formatButton.disabled = !canShapeText;
   elements.minifyButton.disabled = !canShapeText;
-  // Text that Stringify made is already one escaped string; stringifying it again would only add backslashes
-  elements.stringifyButton.disabled = !canShapeText || Boolean(state.parsed?.isStringified);
+  // Text that Stringify made is already one escaped string; stringifying it again would only add backslashes.
+  // JSON Lines are many values, which one string can't hold.
+  elements.stringifyButton.disabled = !canShapeText || Boolean(state.parsed?.isStringified || state.parsed?.isJsonLines);
   elements.indentSelect.disabled = state.view === 'tree';
   elements.repairButton.disabled = !(isInvalid && canRepair);
   elements.clearButton.disabled = !getFieldText().trim();
@@ -183,8 +201,10 @@ function getIndent() {
 
 const isSortingKeys = () => elements.sortKeysButton.getAttribute('aria-pressed') === 'true';
 
-function buildOutput(data, action) {
+/** @param isJsonLines data is a list of JSON Lines records, written back as records */
+function buildOutput(data, action, isJsonLines = false) {
   const orderedData = isSortingKeys() ? sortKeysDeep(data) : data;
+  if (isJsonLines) return writeJsonLines(orderedData, action === 'minify' ? undefined : getIndent());
   if (action === 'minify') return stringifyJson(orderedData);
   if (action === 'stringify') return stringifyAsEscapedString(orderedData);
   return stringifyJson(orderedData, getIndent());
@@ -197,13 +217,14 @@ function applyAction(action) {
 
   // Every action starts from the real data, unwrapping text that Stringify made. That lets Format undo a
   // Stringify, and makes pressing Stringify twice give the same result instead of more backslashes.
-  const { data } = state.parsed;
-  const sourceData = unwrapStringifiedJson(data) ?? data;
+  const { data, isJsonLines } = state.parsed;
+  if (isJsonLines && action === 'stringify') return;
+  const sourceData = isJsonLines ? data : unwrapStringifiedJson(data) ?? data;
   const isSorting = isSortingKeys();
   if (isSorting) sortMemory.beforeSorting(editor.getText(), sourceData);
 
   state.lastAction = action;
-  const output = buildOutput(sourceData, action);
+  const output = buildOutput(sourceData, action, isJsonLines);
   replaceFieldText(output);
   if (isSorting) sortMemory.afterSorting(output);
 }
@@ -232,12 +253,14 @@ function toggleSortKeys() {
   saveSetting('sort', isOn ? '1' : '');
   if (!state.parsed) return;
 
+  // JSON Lines can't be stringified, so after a Stringify elsewhere they are formatted
+  const action = state.parsed.isJsonLines && state.lastAction === 'stringify' ? 'format' : state.lastAction;
   if (isOn) {
-    applyAction(state.lastAction);
+    applyAction(action);
     return;
   }
   const unsortedData = sortMemory.takeUnsortedData(editor.getText());
-  if (unsortedData !== null) replaceFieldText(buildOutput(unsortedData, state.lastAction));
+  if (unsortedData !== null) replaceFieldText(buildOutput(unsortedData, action, state.parsed.isJsonLines));
 }
 
 /**
@@ -261,7 +284,8 @@ function repairInput() {
   const text = editor.getText();
   let repairedText;
   try {
-    repairedText = repairJson(text);
+    // A broken record in JSON Lines is repaired on its own; the whole text would become one array
+    repairedText = state.isBrokenJsonLines ? repairJsonLines(text) : repairJson(text);
   } catch (error) {
     const lineHint = typeof error.position === 'number'
       ? ` (line ${getLineAndColumn(text, error.position).line})`
