@@ -238,6 +238,24 @@ test('after Stringify, the tree shows the JSON inside and Expand all works', asy
   assert.ok((await fieldText(page)).startsWith('"{\\"order\\"'));
 });
 
+test('after Stringify, the status row counts the JSON inside; one value is singular', async () => {
+  const { page } = site;
+  const statsText = () => page.evaluate(() => document.getElementById('stats').textContent);
+  await typeIntoField(page, '{"order": {"items": [{"sku": "KB-7720"}]}}');
+  await waitForCheck(page);
+  const before = await statsText();
+  assert.match(before, /5 values/);
+  assert.match(before, /Depth 5/);
+  await page.click('#stringify-button');
+  await waitForCheck(page);
+  const after = await statsText();
+  assert.match(after, /5 values/);
+  assert.match(after, /Depth 5/);
+  await typeIntoField(page, '"just text"');
+  await waitForCheck(page);
+  assert.match(await statsText(), /1 value(?!s)/);
+});
+
 test('a single value has nothing to expand, so Expand all is disabled', async () => {
   const { page } = site;
   await typeIntoField(page, '"just text"');

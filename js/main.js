@@ -129,7 +129,7 @@ function refresh() {
       state.parsed = { data, isStringified: innerData !== null, treeData: innerData ?? data };
       errorCard.hide();
       editor.markErrorLine(null);
-      statusBar.showValid(text, data);
+      statusBar.showValid(text, state.parsed.treeData);
     }
   }
 

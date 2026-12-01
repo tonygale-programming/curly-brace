@@ -18,6 +18,7 @@ export function createStatusBar({ chip, label, stats, cursorPosition }) {
     stats.textContent = '';
   }
 
+  /** The size is the field's text; the counts describe data (for Stringify's output, the JSON inside). */
   function showValid(text, data) {
     setChip('valid', 'Valid JSON');
     stats.innerHTML = buildStatsHtml(text, describeStructure(data));
@@ -41,7 +42,7 @@ function buildStatsHtml(text, structure) {
   const { valueCount, maxDepth, preservedNumberCount } = structure;
   const items = [
     `<b>${formatBytes(byteLength(text))}</b>`,
-    `<b>${valueCount.toLocaleString()}</b> values`,
+    `<b>${valueCount.toLocaleString()}</b> ${valueCount === 1 ? 'value' : 'values'}`,
     `Depth <b>${maxDepth}</b>`,
   ];
   let html = items.map((item) => `<span>${item}</span>`).join('');

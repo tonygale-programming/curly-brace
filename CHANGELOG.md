@@ -5,13 +5,15 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 1 December 2026
 
-Release `2026-12-01.1`.
+Releases `2026-12-01.1` to `2026-12-01.2`.
 
 **Fixed**
 - After Stringify, the tree view showed one long string, so Expand all did nothing. The tree now shows
   the JSON inside, as Format reads it; the field keeps the stringified text.
 - When the tree has nothing to open (a single value such as `42` or `"text"`), Expand all is disabled
   instead of changing its label and doing nothing.
+- After Stringify, the status row counted the one string ("1 values, Depth 1"). It now counts the
+  JSON inside, like the tree; the size is still the field's text. A single value reads "1 value".
 
 ## 30 November 2026
 
