@@ -27,7 +27,8 @@ Each is small (S = an hour or two, M = about a day).
 
 ## Housekeeping
 
-- Still to decide: a "Buy me a coffee" link, and Roboto versus IBM Plex.
+- A "Buy me a coffee" link, once the site moves to its own host (Tony provides the link then).
+  Goes with "A short custom domain" in Phase 4.
 
 ## Bigger: large files
 
@@ -36,7 +37,7 @@ Parsing in a Web Worker and drawing only the visible lines would lift the limit.
 
 ## Done
 
-Built (see CHANGELOG.md): JSON Lines, Secret detection, design system synced with the live app, installed-app icons matching the tab icon, Cursor position in the status row, Wrap long lines, Download as file, Copy a value from the tree, Drop a file anywhere, Keyboard shortcuts and their list, "Show in input" for errors, one Expand / Collapse button, Stringify. `⌘Z` undoes Clear, Sample and Repair, so toasts need no Undo button. Input / Result tabs on phones are no longer needed, because there is only one field.
+Decided: IBM Plex stays (free, SIL Open Font License), Roboto is dropped. Built (see CHANGELOG.md): JSON Lines, Secret detection, design system synced with the live app, installed-app icons matching the tab icon, Cursor position in the status row, Wrap long lines, Download as file, Copy a value from the tree, Drop a file anywhere, Keyboard shortcuts and their list, "Show in input" for errors, one Expand / Collapse button, Stringify. `⌘Z` undoes Clear, Sample and Repair, so toasts need no Undo button. Input / Result tabs on phones are no longer needed, because there is only one field.
 
 ## Phase 2: messy real-world JSON
 

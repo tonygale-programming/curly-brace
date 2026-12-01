@@ -21,7 +21,9 @@ Plain HTML, CSS and JavaScript modules, no build step, no server.
   yellow means "on" or "selected".
 - **Copy and Download are outlined**, not filled. The only ink-filled button is Repair JSON in the error card.
 - **One theme button** (moon / sun); a first visit follows the system setting.
-- **IBM Plex fonts** for now; Roboto (from the design system) is still to decide.
+- **IBM Plex fonts** (Sans and Mono), decided on 1 December 2026 over Roboto from the design system. They are free
+  under the SIL Open Font License; keep `fonts/OFL.txt` next to them.
+- **No "Buy me a coffee" link yet**: Tony adds it when the site moves to its own host.
 - **Lucide icons**, inlined as SVG with a `data-lucide` name. Lucide has no brand logos, so GitHub uses `code`.
 - **Details:** 16px icons with a 1.5px line (Lucide stroke 2.25); buttons 12px left, 8px icon gap, 16px right;
   focus is a 1.5px yellow ring with a 1.5px gap; dark-mode yellow is `#664C00` with white text; the status chip
