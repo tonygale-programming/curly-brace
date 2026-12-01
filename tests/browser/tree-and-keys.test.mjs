@@ -69,6 +69,54 @@ test('Tree view: one button expands all, then collapses all but the top level', 
   assert.equal(await openCount(), 1);
 });
 
+test('Tree view: the ▾ menu opens the tree down to a level', async () => {
+  const { page } = site;
+  await typeIntoField(page, '{"a": {"b": {"c": {"d": 1}}}, "e": [{"f": 2}]}');
+  await page.click('#tree-tab');
+  const openPaths = () => page.$$eval('#tree-root details[open] > summary',
+    (elements) => elements.map((element) => element.dataset.path));
+  const chooseLevel = async (label) => {
+    await page.click('#expand-menu-button');
+    await page.click(`#expand-menu [role="menuitem"]:text-is("${label}")`);
+    assert.equal(await page.isVisible('#expand-menu'), false, 'the menu closes after a choice');
+  };
+
+  await chooseLevel('3 levels');
+  assert.deepEqual(await openPaths(), ['$', '$.a', '$.a.b', '$.e', '$.e[0]']);
+  assert.equal(await page.getAttribute('#expand-toggle', 'aria-expanded'), 'false'); // still offers Expand all
+
+  await chooseLevel('1 level'); // closes what is deeper
+  assert.deepEqual(await openPaths(), ['$']);
+
+  await chooseLevel('All levels');
+  assert.deepEqual(await openPaths(), ['$', '$.a', '$.a.b', '$.a.b.c', '$.e', '$.e[0]']);
+  assert.equal(await page.getAttribute('#expand-toggle', 'aria-expanded'), 'true'); // now offers Collapse all
+
+  // By keyboard: the first level has focus, the arrows move, Enter chooses, Escape closes
+  await page.focus('#expand-menu-button');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.activeElement?.dataset.level === '1');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await openPaths(), ['$', '$.a', '$.e']);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'expand-menu-button');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.activeElement?.dataset.level === '1');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.isVisible('#expand-menu'), false);
+});
+
+test('JSON Lines at level 1 show one row per record', async () => {
+  const { page } = site;
+  await typeIntoField(page, '{"id":1,"tags":["a"]}\n{"id":2,"tags":["b"]}\n{"id":3,"tags":["c"]}');
+  await page.click('#tree-tab');
+  await page.click('#expand-menu-button');
+  await page.click('#expand-menu [data-level="1"]');
+  const visibleRows = await page.$$eval('#tree-root .tree-key', (elements) => elements
+    .filter((element) => element.checkVisibility()).map((element) => element.textContent));
+  assert.deepEqual(visibleRows, ['$', '0', '1', '2']);
+});
+
 test('invalid JSON leaves the tree for the text', async () => {
   const { page } = site;
   await page.click('#tree-tab');
@@ -256,15 +304,17 @@ test('after Stringify, the status row counts the JSON inside; one value is singu
   assert.match(await statsText(), /1 value(?!s)/);
 });
 
-test('a single value has nothing to expand, so Expand all is disabled', async () => {
+test('a single value has nothing to expand, so Expand all and its menu are disabled', async () => {
   const { page } = site;
   await typeIntoField(page, '"just text"');
   await page.click('#tree-tab');
   assert.equal(await page.isDisabled('#expand-toggle'), true);
+  assert.equal(await page.isDisabled('#expand-menu-button'), true);
   await page.click('#text-tab');
   await typeIntoField(page, '{"a": [1]}');
   await page.click('#tree-tab');
   assert.equal(await page.isDisabled('#expand-toggle'), false);
+  assert.equal(await page.isDisabled('#expand-menu-button'), false);
 });
 
 test('short keys such as $ and 0 select when clicked in the middle, instead of opening or closing', async () => {

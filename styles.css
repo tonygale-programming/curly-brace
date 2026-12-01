@@ -137,7 +137,7 @@
   --radius-card: 8px;
   --radius-small: 4px;
 
-  /* Type: IBM Plex for now (the design system suggests Roboto; still to decide) */
+  /* Type: IBM Plex (chosen over the design system's Roboto on 1 December 2026) */
   --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-code: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -472,6 +472,64 @@ select {
   :root:not([data-theme="light"]) .theme-button .when-dark {
     display: block;
   }
+}
+
+/* ---------- Split button and menu: Expand all ▾ (1 · 2 · 3 · All levels) ---------- */
+
+/* Two buttons joined into one pill; their borders overlap in the middle */
+.split-button {
+  display: inline-flex;
+  flex: none;
+}
+
+.split-button > button:first-child {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.split-button > button:last-child {
+  margin-inline-start: calc(-1 * var(--border-width));
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* The pressed half's focus ring stays above its neighbour's border */
+.split-button > button:focus-visible {
+  z-index: 1;
+}
+
+/* A popover: the browser puts it above everything and closes it on Escape or a click outside.
+   tree-panel.js sets top and left to sit under the button. */
+.menu {
+  inset: auto;
+  min-width: 160px;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu button {
+  justify-content: flex-start;
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+}
+
+.menu button:hover {
+  background: var(--surface-hover);
+}
+
+.menu button:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width) * 2);
 }
 
 /* ---------- Segmented control: Text · Tree ---------- */

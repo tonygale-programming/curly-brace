@@ -87,7 +87,10 @@ const treePanel = createTreePanel({
   root: getElement('tree-root'),
   pathBar: getElement('path-bar'),
   selectedPath: getElement('selected-path'),
+  expandControls: getElement('expand-controls'),
   expandToggle: getElement('expand-toggle'),
+  expandMenuButton: getElement('expand-menu-button'),
+  expandMenu: getElement('expand-menu'),
   copyPathButton: getElement('copy-path-button'),
   copyValueButton: getElement('copy-value-button'),
 }, { getIndent });

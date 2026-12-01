@@ -5,9 +5,12 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 1 December 2026
 
-Releases `2026-12-01.1` to `2026-12-01.3`.
+Releases `2026-12-01.1` to `2026-12-01.4`.
 
 **New**
+- **Expand to a level** in the tree: the ▾ beside Expand all opens a small menu of 1 level, 2 levels,
+  3 levels and All levels. Level 1 shows only the top-level keys, so JSON Lines read as one row per record.
+  The menu works with the arrow keys, Enter and Escape.
 - **JSON Lines**: text with one JSON record per line, as in logs and `.jsonl` files, is valid
   ("Valid JSON Lines", with the number of records). Format indents each record and leaves a blank line
   between them; Minify puts each back on one line; Sort keys sorts each record; the tree lists the records.
@@ -31,6 +34,7 @@ Releases `2026-12-01.1` to `2026-12-01.3`.
 - The design system artifact is re-synced with the live app: tokens, IBM Plex, the 21 Lucide icons,
   and every component preview made from the running page's markup.
 - `npm run icons` in `tests/browser` redraws the installed-app icons from `icons/icon.svg`.
+- IBM Plex is now the font for good (free under the SIL Open Font License); Roboto is dropped.
 
 ## 30 November 2026
 

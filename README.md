@@ -32,7 +32,7 @@ There are dozens of online JSON formatters. Curly Brace makes three promises:
 - Catches duplicate keys with conflicting values, which most tools accept silently
 - **JSON Lines** (one record per line, as in logs and `.jsonl` / `.ndjson` files): Format indents each record, Minify puts each back on one line, the tree lists the records, and an error names the broken line; Repair fixes only the broken records
 - **Notices secrets**: when the field holds an AWS access key, a GitHub token, a private key or a JWT, the status row says so, calmly, and that it stays on this device
-- Tree view; click a key to copy its path (for example `$.order.items[0].sku`) or its value
+- Tree view; click a key to copy its path (for example `$.order.items[0].sku`) or its value; open it to 1, 2 or 3 levels, or all
 - Open a file (up to 10 MB) or drop it anywhere on the page; **Download** the result as `curly-brace.json` (or the opened file's name), or **Copy** it
 - `⌘Z` undoes every change to the field: Format, Minify, Stringify, Repair, Sample and Clear
 - Light and dark themes: a first visit follows your system setting; the theme button switches and remembers it
@@ -79,7 +79,7 @@ js/
   status-bar.js         the Valid / Invalid chip, the figures and the secret note under the field
   highlighter.js        colours one line of JSON
   tree-view.js          draws the collapsible tree and builds key paths
-  tree-panel.js         the tree's controls: selecting a key, Copy path / value, Expand / Collapse
+  tree-panel.js         the tree's controls: selecting a key, Copy path / value, Expand / Collapse and its levels menu
   sort-memory.js        remembers the key order from before sorting, so Sort keys off can restore it
   files.js              reads an opened or dropped file (up to 10 MB)
   notifications.js      toast messages and copying to the clipboard

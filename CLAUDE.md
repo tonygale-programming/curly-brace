@@ -30,7 +30,8 @@ Plain HTML, CSS and JavaScript modules, no build step, no server.
   uses a dot, not an icon; the logo is `{Curly Brace}` with Lucide's braces; no privacy line in the header (for now).
 - **Toasts are plain text**, no Undo or other buttons: `⌘Z` undoes every change to the field.
 - **Header buttons are borderless** (Shortcuts, GitHub, theme); so are Copy path / Copy value in the tree.
-- **Tree view**: one Expand / Collapse button; Format, Minify, Stringify and Indent are disabled there.
+- **Tree view**: one Expand all / Collapse all button with a ▾ beside it for a menu of levels (1 · 2 · 3 · All),
+  chosen on 1 December 2026; Format, Minify, Stringify and Indent are disabled there.
 - **The field's text is kept for the open tab only** (sessionStorage); settings stay in localStorage.
 - **Tab icon**: Tony's yellow circle with a 2px outline (`icons/icon.svg`); the installed-app PNGs stay as they are.
 - **Shortcuts** live in one list in `js/main.js` (`SHORTCUTS`). Use Shift+Option/Alt + letter; only use ⌘/Ctrl

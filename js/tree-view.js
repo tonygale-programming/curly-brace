@@ -119,28 +119,33 @@ export function renderTree(rootElement, data) {
   rootElement.replaceChildren(rootNode);
 }
 
-/** Opens every node, up to EXPAND_ALL_LIMIT. Returns false if the limit stopped it early. */
-export function expandAll(rootElement) {
-  let openedCount = 0;
-  let closedNodes = rootElement.querySelectorAll('details:not([open])');
-
-  while (closedNodes.length > 0 && openedCount < EXPAND_ALL_LIMIT) {
-    for (const node of closedNodes) {
-      if (openedCount >= EXPAND_ALL_LIMIT) break;
-      renderChildren(node);
-      node.open = true;
-      openedCount++;
-    }
-    closedNodes = rootElement.querySelectorAll('details:not([open])');
-  }
-  return closedNodes.length === 0;
-}
-
-/** Closes everything except the top level. */
-export function collapseAll(rootElement) {
-  rootElement.querySelectorAll('details').forEach((node, index) => {
-    node.open = index === 0;
+/**
+ * Opens the nodes above a level and closes the rest. Level 1 shows only the top-level keys;
+ * Infinity opens everything. It opens level by level and stops after EXPAND_ALL_LIMIT nodes,
+ * so a huge file can't freeze the tab. Returns false if the limit stopped it early.
+ */
+export function expandToLevel(rootElement, level) {
+  rootElement.querySelectorAll('details[open]').forEach((node) => {
+    if (containerData.get(node).depth >= level) node.open = false;
   });
+
+  let openedCount = 0;
+  let nodesOnThisLevel = [...rootElement.querySelectorAll(':scope > details')];
+  while (nodesOnThisLevel.length > 0) {
+    const nodesOnNextLevel = [];
+    for (const node of nodesOnThisLevel) {
+      if (containerData.get(node).depth >= level) continue;
+      if (!node.open) {
+        if (openedCount >= EXPAND_ALL_LIMIT) return false;
+        renderChildren(node);
+        node.open = true;
+        openedCount++;
+      }
+      nodesOnNextLevel.push(...node.querySelectorAll(':scope > .tree-children > details'));
+    }
+    nodesOnThisLevel = nodesOnNextLevel;
+  }
+  return true;
 }
 
 /** Highlights the row of a clicked key and returns { path, value }, or null if it has none. */
