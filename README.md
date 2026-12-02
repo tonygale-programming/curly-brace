@@ -83,6 +83,7 @@ js/
   sort-memory.js        remembers the key order from before sorting, so Sort keys off can restore it
   files.js              reads an opened or dropped file (up to 10 MB)
   notifications.js      toast messages and copying to the clipboard
+  popup-menu.js         the small menus under a button: Indent, and the tree's levels
   storage.js            settings in this browser; the field's text for this tab only
   theme.js              the light / dark theme button
   download.js           saves the JSON as a file, made inside the browser
@@ -173,7 +174,7 @@ The goal is code a person can read without running it.
   written once as `light-dark(<light>, <dark>)`, so both themes change in one place. One declaration per line.
 - **Spacing follows a 4px scale.** Gaps, paddings and margins use only the `--space-*` tokens
   (2, 4, 8, 12, 16, 20, 24, 32px). Other sizes, such as heights, widths and radii, are multiples of 4px.
-  Buttons, dropdowns and switches all share `--control-height` (32px), so rows line up.
+  Buttons, menus and switches all share `--control-height` (32px), so rows line up.
   The only exceptions are 1px borders and font sizes.
 - **Nothing from other sites.** Every file the page needs lives in this repository, so the privacy
   promise holds. The security policy enforces this.

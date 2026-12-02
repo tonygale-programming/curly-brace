@@ -48,7 +48,7 @@ test('Tree view: text-only controls are disabled, Sort keys still works', async 
   const { page } = site;
   await typeIntoField(page, '{"b": 1, "a": 2}');
   await page.click('#tree-tab');
-  for (const id of ['#format-button', '#minify-button', '#stringify-button', '#indent-select']) {
+  for (const id of ['#format-button', '#minify-button', '#stringify-button', '#indent-button']) {
     assert.ok(await page.isDisabled(id), `${id} is disabled`);
   }
   await page.click('#sort-keys-button');
@@ -67,6 +67,36 @@ test('Tree view: one button expands all, then collapses all but the top level', 
   await page.click('#expand-toggle');
   assert.equal(await page.getAttribute('#expand-toggle', 'aria-expanded'), 'false');
   assert.equal(await openCount(), 1);
+});
+
+test('Indent: the menu reformats the JSON, ticks the choice and remembers it', async () => {
+  const { page } = site;
+  await typeIntoField(page, '{"a": [1]}');
+  await page.click('#indent-button');
+  assert.equal(await page.getAttribute('#indent-menu [data-value="2"]', 'aria-checked'), 'true');
+  await page.click('#indent-menu [role="menuitemradio"]:text-is("4 spaces")');
+  assert.equal(await page.isVisible('#indent-menu'), false);
+  await waitForCheck(page);
+  assert.equal(await fieldText(page), '{\n    "a": [\n        1\n    ]\n}');
+  assert.equal(await page.textContent('#indent-label'), '4 spaces');
+  assert.equal(await page.getAttribute('#indent-button', 'aria-label'), 'Indent: 4 spaces');
+
+  // By keyboard: it opens on the current choice
+  await page.focus('#indent-button');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.activeElement?.dataset.value === '4');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await waitForCheck(page);
+  assert.equal(await fieldText(page), '{\n\t"a": [\n\t\t1\n\t]\n}');
+  assert.equal(await page.getAttribute('#indent-menu [data-value="tab"]', 'aria-checked'), 'true');
+  assert.equal(await page.getAttribute('#indent-menu [data-value="4"]', 'aria-checked'), 'false');
+
+  await page.reload();
+  await page.waitForSelector('#status-chip');
+  assert.equal(await page.textContent('#indent-label'), 'Tabs');
+  await page.click('#indent-button');
+  await page.click('#indent-menu [data-value="2"]'); // back to the default, for the other tests
 });
 
 test('Tree view: the ▾ menu opens the tree down to a level', async () => {
@@ -95,13 +125,13 @@ test('Tree view: the ▾ menu opens the tree down to a level', async () => {
   // By keyboard: the first level has focus, the arrows move, Enter chooses, Escape closes
   await page.focus('#expand-menu-button');
   await page.keyboard.press('Enter');
-  await page.waitForFunction(() => document.activeElement?.dataset.level === '1');
+  await page.waitForFunction(() => document.activeElement?.dataset.value === '1');
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   assert.deepEqual(await openPaths(), ['$', '$.a', '$.e']);
   assert.equal(await page.evaluate(() => document.activeElement.id), 'expand-menu-button');
   await page.keyboard.press('Enter');
-  await page.waitForFunction(() => document.activeElement?.dataset.level === '1');
+  await page.waitForFunction(() => document.activeElement?.dataset.value === '1');
   await page.keyboard.press('Escape');
   assert.equal(await page.isVisible('#expand-menu'), false);
 });
@@ -111,7 +141,7 @@ test('JSON Lines at level 1 show one row per record', async () => {
   await typeIntoField(page, '{"id":1,"tags":["a"]}\n{"id":2,"tags":["b"]}\n{"id":3,"tags":["c"]}');
   await page.click('#tree-tab');
   await page.click('#expand-menu-button');
-  await page.click('#expand-menu [data-level="1"]');
+  await page.click('#expand-menu [data-value="1"]');
   const visibleRows = await page.$$eval('#tree-root .tree-key', (elements) => elements
     .filter((element) => element.checkVisibility()).map((element) => element.textContent));
   assert.deepEqual(visibleRows, ['$', '0', '1', '2']);

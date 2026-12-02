@@ -7,6 +7,7 @@
 import { renderTree, expandToLevel, selectNode, EXPAND_ALL_LIMIT } from './tree-view.js';
 import { stringifyJson } from './json-engine.js';
 import { showToast, copyToClipboard } from './notifications.js';
+import { createPopupMenu } from './popup-menu.js';
 
 /**
  * @param elements { view, root, pathBar, selectedPath, expandControls, expandToggle, expandMenuButton, expandMenu,
@@ -18,7 +19,6 @@ export function createTreePanel(elements, { getIndent }) {
     view, root, pathBar, selectedPath, expandControls, expandToggle, expandMenuButton, expandMenu,
     copyPathButton, copyValueButton,
   } = elements;
-  const menuItems = [...expandMenu.querySelectorAll('[role="menuitem"]')];
   let shownText = null;
   let selectedValue;
 
@@ -72,31 +72,6 @@ export function createTreePanel(elements, { getIndent }) {
     expandTo(isExpanded ? 1 : Infinity);
   }
 
-  /* The ▾ menu of levels. The browser opens and closes it (popover), including Escape and
-     clicks outside; this places it under the button and moves through it with the arrow keys. */
-  function placeMenu(event) {
-    if (event.newState !== 'open') return;
-    const buttonBox = expandControls.getBoundingClientRect();
-    expandMenu.style.top = `${buttonBox.bottom}px`;
-    expandMenu.style.left = `${buttonBox.left}px`;
-  }
-
-  function moveThroughMenu(event) {
-    const index = menuItems.indexOf(document.activeElement);
-    const targets = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: menuItems.length - 1 };
-    if (!(event.key in targets)) return;
-    event.preventDefault();
-    menuItems[(targets[event.key] + menuItems.length) % menuItems.length].focus();
-  }
-
-  function chooseLevel(event) {
-    const item = event.target.closest('[data-level]');
-    if (!item) return;
-    expandMenu.hidePopover();
-    expandMenuButton.focus();
-    expandTo(item.dataset.level === 'all' ? Infinity : Number(item.dataset.level));
-  }
-
   root.addEventListener('click', selectKey);
   root.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') selectKey(event);
@@ -104,15 +79,12 @@ export function createTreePanel(elements, { getIndent }) {
   copyPathButton.addEventListener('click', () => copyToClipboard(selectedPath.textContent, 'Copied path', selectedPath));
   copyValueButton.addEventListener('click', copyValue);
   expandToggle.addEventListener('click', toggleExpansion);
-  expandMenu.addEventListener('beforetoggle', placeMenu);
-  expandMenu.addEventListener('toggle', (event) => {
-    if (event.newState === 'open') menuItems[0].focus();
-  });
-  expandMenu.addEventListener('keydown', moveThroughMenu);
-  expandMenu.addEventListener('click', chooseLevel);
-  // Tabbing out of the menu closes it, as a click outside does
-  expandMenu.addEventListener('focusout', (event) => {
-    if (!expandMenu.contains(event.relatedTarget) && expandMenu.matches(':popover-open')) expandMenu.hidePopover();
+  // The ▾ beside it: a menu of levels (1, 2, 3, All)
+  createPopupMenu({
+    menu: expandMenu,
+    button: expandMenuButton,
+    anchor: expandControls,
+    onChoose: (level) => expandTo(level === 'all' ? Infinity : Number(level)),
   });
 
   return { setVisible, show };

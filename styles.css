@@ -278,10 +278,9 @@ body {
 }
 
 
-/* ---------- Buttons and dropdowns ---------- */
+/* ---------- Buttons ---------- */
 
 button,
-select,
 .button,
 .file-button {
   display: inline-flex;
@@ -311,7 +310,6 @@ button:has(> .icon:first-child),
 }
 
 button:hover,
-select:hover,
 .button:hover,
 .file-button:hover {
   background: var(--surface-hover);
@@ -319,7 +317,6 @@ select:hover,
 
 /* Keyboard focus: a 1.5px yellow ring, 1.5px away from the control */
 button:focus-visible,
-select:focus-visible,
 summary:focus-visible,
 a:focus-visible,
 .file-button:focus-within,
@@ -399,8 +396,7 @@ button.small:has(> .icon:first-child) {
   padding-left: var(--space-8);
 }
 
-button:disabled,
-select:disabled {
+button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
@@ -412,11 +408,6 @@ button:disabled:hover {
 
 .main-action:disabled:hover {
   background: var(--accent);
-}
-
-/* The dropdown's chevron fades with it */
-.select-control:has(select:disabled) > .icon {
-  opacity: 0.4;
 }
 
 /* A label styled as a button, with the real file input invisible on top of it */
@@ -432,26 +423,9 @@ button:disabled:hover {
   cursor: pointer;
 }
 
-/* The browser's own dropdown arrow sits in a different place in every browser,
-   so it is hidden and .select-control draws the chevron icon instead. */
-select {
-  appearance: none;
-  padding-right: calc(var(--space-12) + var(--icon-size) + var(--space-8));
-}
-
-.select-control {
-  position: relative;
-  display: inline-flex;
-  flex: none;
-}
-
-.select-control > .icon {
-  position: absolute;
-  top: 50%;
-  right: var(--space-12);
-  color: var(--text);
-  transform: translateY(-50%);
-  pointer-events: none;
+/* A button that opens a menu of choices (Indent): the choice, then a chevron 12px from the edge */
+.menu-button {
+  padding-right: var(--space-12);
 }
 
 /* The theme button shows where a press leads: a moon while light, a sun while dark */
@@ -474,7 +448,7 @@ select {
   }
 }
 
-/* ---------- Split button and menu: Expand all ▾ (1 · 2 · 3 · All levels) ---------- */
+/* ---------- Menus: Indent, and the levels beside Expand all ---------- */
 
 /* Two buttons joined into one pill; their borders overlap in the middle */
 .split-button {
@@ -530,6 +504,15 @@ select {
 
 .menu button:focus-visible {
   outline-offset: calc(-1 * var(--focus-width) * 2);
+}
+
+/* In a menu of choices, a check marks the chosen one; the others keep its space so the labels line up */
+.menu [role="menuitemradio"] {
+  padding-left: var(--space-8);
+}
+
+.menu [aria-checked="false"] > .icon {
+  visibility: hidden;
 }
 
 /* ---------- Segmented control: Text · Tree ---------- */

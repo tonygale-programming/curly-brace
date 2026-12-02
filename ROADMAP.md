@@ -66,5 +66,5 @@ Decided: IBM Plex stays (free, SIL Open Font License), Roboto is dropped. Built 
 | Ads, analytics, cookie banners | Same reason, and they slow the page down |
 | A graph view (boxes and arrows) | Hard to read on real data and a lot of code to maintain |
 | Dozens of converters (XML, YAML, CSV, …) on separate pages | Turns one clear tool into a maze; CSV comes with the table view only |
-| Indent as `2 · 4 · Tab` buttons | Tried on 18 November 2026: "2" and "4" need a label or units, and then the control is wider and busier. The dropdown is clearer |
+| Indent as `2 · 4 · Tab` buttons | Tried on 18 November 2026: "2" and "4" need a label or units, and then the control is wider and busier. The menu is clearer |
 | A full code editor (Monaco) | Several megabytes for a quick-look tool. If the input box needs more, CodeMirror 6 is the lighter option |

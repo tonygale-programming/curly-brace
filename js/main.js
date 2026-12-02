@@ -15,6 +15,7 @@ import { createEditor } from './editor.js';
 import { createErrorCard } from './error-card.js';
 import { createStatusBar } from './status-bar.js';
 import { createTreePanel } from './tree-panel.js';
+import { createPopupMenu } from './popup-menu.js';
 import { createSortMemory } from './sort-memory.js';
 import { readFileAsText, acceptDroppedFiles } from './files.js';
 import { showToast, copyToClipboard, LONG_TOAST_MS } from './notifications.js';
@@ -41,7 +42,9 @@ const elements = {
   formatButton: getElement('format-button'),
   minifyButton: getElement('minify-button'),
   stringifyButton: getElement('stringify-button'),
-  indentSelect: getElement('indent-select'),
+  indentButton: getElement('indent-button'),
+  indentLabel: getElement('indent-label'),
+  indentMenu: getElement('indent-menu'),
   sortKeysButton: getElement('sort-keys-button'),
   wrapButton: getElement('wrap-button'),
   sampleButton: getElement('sample-button'),
@@ -171,7 +174,7 @@ function updateButtons() {
   // Text that Stringify made is already one escaped string; stringifying it again would only add backslashes.
   // JSON Lines are many values, which one string can't hold.
   elements.stringifyButton.disabled = !canShapeText || Boolean(state.parsed?.isStringified || state.parsed?.isJsonLines);
-  elements.indentSelect.disabled = state.view === 'tree';
+  elements.indentButton.disabled = state.view === 'tree';
   elements.repairButton.disabled = !(isInvalid && canRepair);
   elements.clearButton.disabled = !getFieldText().trim();
 }
@@ -198,7 +201,7 @@ function replaceFieldText(text) {
 /* ---------- Format, Minify, Stringify ---------- */
 
 function getIndent() {
-  const choice = elements.indentSelect.value;
+  const choice = elements.indentButton.dataset.value;
   return choice === 'tab' ? '\t' : Number(choice);
 }
 
@@ -244,8 +247,26 @@ function toggleWrapping() {
   saveSetting('wrap', isOn ? '1' : '');
 }
 
-function changeIndent() {
-  saveSetting('indent', elements.indentSelect.value);
+/* ---------- Indent: a button with a menu of 2 spaces, 4 spaces, Tabs ---------- */
+
+const indentMenu = createPopupMenu({
+  menu: elements.indentMenu,
+  button: elements.indentButton,
+  onChoose: changeIndent,
+});
+
+/** Shows the indent on the button and ticks it in the menu. */
+function showIndent(value) {
+  const label = elements.indentMenu.querySelector(`[data-value="${value}"]`).textContent;
+  elements.indentButton.dataset.value = value;
+  elements.indentButton.setAttribute('aria-label', `Indent: ${label}`);
+  elements.indentLabel.textContent = label;
+  indentMenu.setChosen(value);
+}
+
+function changeIndent(value) {
+  showIndent(value);
+  saveSetting('indent', value);
   if (state.parsed) applyAction('format');
 }
 
@@ -435,7 +456,6 @@ function bindEvents() {
   elements.formatButton.addEventListener('click', () => applyAction('format'));
   elements.minifyButton.addEventListener('click', () => applyAction('minify'));
   elements.stringifyButton.addEventListener('click', () => applyAction('stringify'));
-  elements.indentSelect.addEventListener('change', changeIndent);
   elements.sortKeysButton.addEventListener('click', toggleSortKeys);
   elements.wrapButton.addEventListener('click', toggleWrapping);
 
@@ -470,8 +490,8 @@ function bindEvents() {
 
 function restorePreferences() {
   const savedIndent = loadSetting('indent');
-  const indentChoices = [...elements.indentSelect.options].map((option) => option.value);
-  if (indentChoices.includes(savedIndent)) elements.indentSelect.value = savedIndent;
+  const indentChoices = [...elements.indentMenu.querySelectorAll('[data-value]')].map((item) => item.dataset.value);
+  if (indentChoices.includes(savedIndent)) showIndent(savedIndent);
   elements.sortKeysButton.setAttribute('aria-pressed', String(loadSetting('sort') === '1'));
   setWrapping(loadSetting('wrap') === '1');
 }

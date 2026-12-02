@@ -3,6 +3,18 @@
 What changed in Curly Brace (called Brace until 17 November 2026), day by day. Newest first. Each day lists what people using the site would notice,
 then changes behind the scenes. Release versions match the `?v=` value in `index.html`.
 
+## 2 December 2026
+
+Release `2026-12-02.1`.
+
+**Changed**
+- **Indent** opens the same kind of menu as the tree's levels instead of the browser's own dropdown,
+  so it looks the same in every browser. A check marks the current choice, and the menu opens on it.
+
+**Behind the scenes**
+- `js/popup-menu.js` runs both menus: placing them under their button, the arrow keys, and closing
+  when focus leaves. The browser's popover does the rest (Escape, a click outside).
+
 ## 1 December 2026
 
 Releases `2026-12-01.1` to `2026-12-01.4`.

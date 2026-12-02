@@ -30,6 +30,8 @@ Plain HTML, CSS and JavaScript modules, no build step, no server.
   uses a dot, not an icon; the logo is `{Curly Brace}` with Lucide's braces; no privacy line in the header (for now).
 - **Toasts are plain text**, no Undo or other buttons: `⌘Z` undoes every change to the field.
 - **Header buttons are borderless** (Shortcuts, GitHub, theme); so are Copy path / Copy value in the tree.
+- **Menus** (Indent, the tree's levels) are popovers made by `js/popup-menu.js`, not native `<select>`s,
+  so they look the same everywhere; a menu of choices ticks the current one.
 - **Tree view**: one Expand all / Collapse all button with a ▾ beside it for a menu of levels (1 · 2 · 3 · All),
   chosen on 1 December 2026; Format, Minify, Stringify and Indent are disabled there.
 - **The field's text is kept for the open tab only** (sessionStorage); settings stay in localStorage.

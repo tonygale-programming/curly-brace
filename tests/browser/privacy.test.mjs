@@ -64,7 +64,8 @@ test('settings saved under the old "brace:" keys carry over, and the old draft i
   await page.waitForSelector('#status-chip');
 
   assert.equal(await page.getAttribute('html', 'data-theme'), 'dark');
-  assert.equal(await page.inputValue('#indent-select'), '4');
+  assert.equal(await page.getAttribute('#indent-button', 'data-value'), '4');
+  assert.equal(await page.textContent('#indent-label'), '4 spaces');
   assert.equal(await page.getAttribute('#sort-keys-button', 'aria-pressed'), 'true');
   const stored = await page.evaluate(() => ({ ...localStorage }));
   assert.deepEqual(stored, { 'curly-brace:theme': 'dark', 'curly-brace:indent': '4', 'curly-brace:sort': '1' });
