@@ -29,11 +29,13 @@ export function createPopupMenu({ menu, button, anchor = button, onChoose }) {
     menu.style.right = opensLeftwards ? `${viewportWidth - anchorBox.right}px` : 'auto';
   }
 
-  // In a menu of choices the chosen one gets focus; otherwise the first item
+  // A menu of choices (Indent, Text size) opens on the chosen one; any other menu, such as ⋮ More
+  // with its mix of buttons and choices, on its first item
   function focusFirstItem(event) {
     if (event.newState !== 'open') return;
     const items = getItems();
-    const chosenItem = items.find((item) => item.matches('[role="menuitemradio"][aria-checked="true"]'));
+    const isMenuOfChoices = items.every((item) => item.getAttribute('role') === 'menuitemradio');
+    const chosenItem = isMenuOfChoices ? items.find((item) => item.getAttribute('aria-checked') === 'true') : undefined;
     (chosenItem ?? items[0])?.focus();
   }
 

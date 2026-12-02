@@ -35,7 +35,9 @@ Plain HTML, CSS and JavaScript modules, no build step, no server.
   logo and header buttons on one row, tagline below; Download and Copy join the buttons above the field, and
   that group wraps onto at most three rows. Buttons with `data-overflow="<rank>"` move into a vertical ⋮ menu,
   rank 1 first (`js/toolbar-overflow.js`); Format, Text · Tree, Expand all, Download and Copy never move.
-- **Menus** (Indent, the tree's levels, ⋮) are popovers made by `js/popup-menu.js`, not native `<select>`s,
+- **Text size** is a menu beside Indent (Small · Normal · Large · Extra large), chosen on 3 December 2026; it sizes
+  only the code (field, line numbers, tree), is remembered like the theme, and the head script applies it early.
+- **Menus** (Indent, Text size, the tree's levels, ⋮) are popovers made by `js/popup-menu.js`, not native `<select>`s,
   so they look the same everywhere; a menu of choices ticks the current one.
 - **Tree view**: one Expand all / Collapse all button with a ▾ beside it for a menu of levels (1 · 2 · 3 · All),
   chosen on 1 December 2026, and a search bar at its top (`/` jumps there) that shows only matching branches;

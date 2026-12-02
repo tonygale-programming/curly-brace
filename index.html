@@ -7,7 +7,7 @@
        connect-src 'none' blocks fetch, XHR, WebSocket and beacons, so pasted JSON cannot leave
        the browser. The sha256 values allow exactly the two inline scripts below;
        scripts/release.py recalculates them, so never edit those scripts without running it. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fxTEGcTrVI+s3kcOnbm2K3PBuyizImXA8c5UPPiqBys=' 'sha256-fRvV9B+0BaJspv0kpmOV+3efB+ig71MN/AFXP1cpT+g='; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-U45lIClJHBQtW1j8/EYUMdQC9c8piODLavK6+zoTdIA=' 'sha256-zVz3ZYJlLSsMz2cJdodySpYGPEcB+CRttBBsZIx1OlM='; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 
   <title>Curly Brace JSON Formatter</title>
   <meta name="description" content="Format, validate and repair JSON in your browser. Private: nothing you paste is uploaded, and it works offline.">
@@ -18,25 +18,29 @@
   <meta property="og:title" content="Curly Brace JSON Formatter">
   <meta property="og:description" content="Format, validate and repair JSON. Private: nothing you paste leaves your browser.">
   <meta property="og:url" content="https://tonygale-programming.github.io/curly-brace/">
-  <meta property="og:image" content="https://tonygale-programming.github.io/curly-brace/icons/preview.png?v=2026-12-03.1">
+  <meta property="og:image" content="https://tonygale-programming.github.io/curly-brace/icons/preview.png?v=2026-12-03.2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Icons and installing as an app -->
-  <link rel="icon" href="icons/icon.svg?v=2026-12-03.1" type="image/svg+xml">
+  <link rel="icon" href="icons/icon.svg?v=2026-12-03.2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#e3e4e8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17181c" media="(prefers-color-scheme: dark)">
 
   <script>
-    // Apply a saved Light or Dark choice before the page draws, so it never flashes
-    // the wrong colours. Uses the same storage key as js/theme.js.
+    // Apply a saved Light or Dark choice and Text size before the page draws, so it never flashes
+    // the wrong colours or jumps to another size. Uses the same storage keys as js/theme.js and js/text-size.js.
     try {
       const savedTheme = localStorage.getItem('curly-brace:theme') ?? localStorage.getItem('brace:theme');
       if (savedTheme === 'light' || savedTheme === 'dark') {
         document.documentElement.dataset.theme = savedTheme;
+      }
+      const savedTextSize = localStorage.getItem('curly-brace:text-size');
+      if (savedTextSize === 'small' || savedTextSize === 'large' || savedTextSize === 'extra-large') {
+        document.documentElement.dataset.textSize = savedTextSize;
       }
     } catch {
       // Storage is blocked: the page follows the system setting.
@@ -46,32 +50,33 @@
   <!-- Every own file carries ?v=<release>. Browsers cache files for 10 minutes, so a new
        release needs new URLs or visitors get the new page with old styles or scripts.
        Run scripts/release.py before pushing: see "Releasing" in the README. -->
-  <link rel="stylesheet" href="styles.css?v=2026-12-03.1">
+  <link rel="stylesheet" href="styles.css?v=2026-12-03.2">
   <script type="importmap">
     {
       "imports": {
-        "./js/json-engine.js": "./js/json-engine.js?v=2026-12-03.1",
-        "./js/json-lines.js": "./js/json-lines.js?v=2026-12-03.1",
-        "./js/secret-detector.js": "./js/secret-detector.js?v=2026-12-03.1",
-        "./js/syntax-checker.js": "./js/syntax-checker.js?v=2026-12-03.1",
-        "./js/editor.js": "./js/editor.js?v=2026-12-03.1",
-        "./js/error-card.js": "./js/error-card.js?v=2026-12-03.1",
-        "./js/status-bar.js": "./js/status-bar.js?v=2026-12-03.1",
-        "./js/highlighter.js": "./js/highlighter.js?v=2026-12-03.1",
-        "./js/popup-menu.js": "./js/popup-menu.js?v=2026-12-03.1",
-        "./js/toolbar-overflow.js": "./js/toolbar-overflow.js?v=2026-12-03.1",
-        "./js/tree-panel.js": "./js/tree-panel.js?v=2026-12-03.1",
-        "./js/sort-memory.js": "./js/sort-memory.js?v=2026-12-03.1",
-        "./js/files.js": "./js/files.js?v=2026-12-03.1",
-        "./js/tree-search.js": "./js/tree-search.js?v=2026-12-03.1",
-        "./js/tree-view.js": "./js/tree-view.js?v=2026-12-03.1",
-        "./js/notifications.js": "./js/notifications.js?v=2026-12-03.1",
-        "./js/keyboard.js": "./js/keyboard.js?v=2026-12-03.1",
-        "./js/download.js": "./js/download.js?v=2026-12-03.1",
-        "./js/storage.js": "./js/storage.js?v=2026-12-03.1",
-        "./js/html.js": "./js/html.js?v=2026-12-03.1",
-        "./js/theme.js": "./js/theme.js?v=2026-12-03.1",
-        "./js/offline.js": "./js/offline.js?v=2026-12-03.1"
+        "./js/json-engine.js": "./js/json-engine.js?v=2026-12-03.2",
+        "./js/json-lines.js": "./js/json-lines.js?v=2026-12-03.2",
+        "./js/secret-detector.js": "./js/secret-detector.js?v=2026-12-03.2",
+        "./js/syntax-checker.js": "./js/syntax-checker.js?v=2026-12-03.2",
+        "./js/editor.js": "./js/editor.js?v=2026-12-03.2",
+        "./js/error-card.js": "./js/error-card.js?v=2026-12-03.2",
+        "./js/status-bar.js": "./js/status-bar.js?v=2026-12-03.2",
+        "./js/highlighter.js": "./js/highlighter.js?v=2026-12-03.2",
+        "./js/popup-menu.js": "./js/popup-menu.js?v=2026-12-03.2",
+        "./js/toolbar-overflow.js": "./js/toolbar-overflow.js?v=2026-12-03.2",
+        "./js/tree-panel.js": "./js/tree-panel.js?v=2026-12-03.2",
+        "./js/sort-memory.js": "./js/sort-memory.js?v=2026-12-03.2",
+        "./js/files.js": "./js/files.js?v=2026-12-03.2",
+        "./js/text-size.js": "./js/text-size.js?v=2026-12-03.2",
+        "./js/tree-search.js": "./js/tree-search.js?v=2026-12-03.2",
+        "./js/tree-view.js": "./js/tree-view.js?v=2026-12-03.2",
+        "./js/notifications.js": "./js/notifications.js?v=2026-12-03.2",
+        "./js/keyboard.js": "./js/keyboard.js?v=2026-12-03.2",
+        "./js/download.js": "./js/download.js?v=2026-12-03.2",
+        "./js/storage.js": "./js/storage.js?v=2026-12-03.2",
+        "./js/html.js": "./js/html.js?v=2026-12-03.2",
+        "./js/theme.js": "./js/theme.js?v=2026-12-03.2",
+        "./js/offline.js": "./js/offline.js?v=2026-12-03.2"
       }
     }
   </script>
@@ -99,20 +104,28 @@
     <div class="controls" id="controls">
       <div class="toolbar" id="shape-toolbar" role="group" aria-label="Change the JSON">
         <button type="button" class="main-action" id="format-button" title="Indent the JSON so it is easy to read"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="braces"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Format</button>
-        <button type="button" id="minify-button" data-overflow="9" title="Put the JSON on one line, without spaces"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="minimize-2"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg>Minify</button>
-        <button type="button" id="stringify-button" data-overflow="4" title="Turn the JSON into one escaped string, ready to paste into code"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="quote"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>Stringify</button>
-        <button type="button" id="indent-button" class="menu-button" data-overflow="7" data-overflow-choices="indent-menu" popovertarget="indent-menu" aria-haspopup="menu"
+        <button type="button" id="minify-button" data-overflow="10" title="Put the JSON on one line, without spaces"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="minimize-2"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg>Minify</button>
+        <button type="button" id="stringify-button" data-overflow="5" title="Turn the JSON into one escaped string, ready to paste into code"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="quote"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>Stringify</button>
+        <button type="button" id="indent-button" class="menu-button" data-overflow="8" data-overflow-choices="indent-menu" popovertarget="indent-menu" aria-haspopup="menu"
           aria-label="Indent: 2 spaces" title="Indent" data-value="2"><span id="indent-label">2 spaces</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="menu" id="indent-menu" role="menu" aria-label="Indent" popover>
           <button type="button" role="menuitemradio" aria-checked="true" data-value="2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>2 spaces</button>
           <button type="button" role="menuitemradio" aria-checked="false" data-value="4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>4 spaces</button>
           <button type="button" role="menuitemradio" aria-checked="false" data-value="tab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>Tabs</button>
         </div>
-        <button type="button" id="sort-keys-button" data-overflow="5" aria-pressed="false"><svg class="icon when-off" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-down-a-z"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M20 8h-5"/><path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"/><path d="M15 14h5l-5 6h5"/></svg><svg class="icon when-on" viewBox="0 0 24 24" aria-hidden="true" data-lucide="circle-check"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Sort keys</button>
+        <button type="button" id="text-size-button" class="menu-button" data-overflow="4" data-overflow-choices="text-size-menu"
+          popovertarget="text-size-menu" aria-haspopup="menu" aria-label="Text size: Normal" title="Text size"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="a-large-small"><path d="m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16"/><path d="M15.697 14h5.606"/><path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16"/><path d="M3.304 13h6.392"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu" id="text-size-menu" role="menu" aria-label="Text size" popover>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>Small</button>
+          <button type="button" role="menuitemradio" aria-checked="true" data-value="normal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>Normal</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="large"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>Large</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="extra-large"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>Extra large</button>
+        </div>
+        <button type="button" id="sort-keys-button" data-overflow="6" aria-pressed="false"><svg class="icon when-off" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-down-a-z"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M20 8h-5"/><path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"/><path d="M15 14h5l-5 6h5"/></svg><svg class="icon when-on" viewBox="0 0 24 24" aria-hidden="true" data-lucide="circle-check"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Sort keys</button>
       </div>
 
       <div class="toolbar" id="view-toolbar" role="group" aria-label="Input and view">
-        <label class="file-button" id="open-file-button" data-overflow="8">
+        <label class="file-button" id="open-file-button" data-overflow="9">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="file-json"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"/><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/></svg>Open file
           <input type="file" id="file-input" accept=".json,.jsonl,.ndjson,application/json,text/plain" aria-label="Open a JSON file">
         </label>
@@ -121,7 +134,7 @@
           <button type="button" role="tab" id="text-tab" aria-selected="true" aria-controls="editor">Text</button>
           <button type="button" role="tab" id="tree-tab" aria-selected="false" aria-controls="tree-view">Tree</button>
         </div>
-        <button type="button" id="wrap-button" data-overflow="6" aria-pressed="false" title="Wrap long lines to the width of the field"><svg class="icon when-off" viewBox="0 0 24 24" aria-hidden="true" data-lucide="wrap-text"><path d="M3 6h18"/><path d="M3 12h15a3 3 0 1 1 0 6h-4"/><path d="m16 16-2 2 2 2"/><path d="M3 18h7"/></svg><svg class="icon when-on" viewBox="0 0 24 24" aria-hidden="true" data-lucide="circle-check"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Wrap</button>
+        <button type="button" id="wrap-button" data-overflow="7" aria-pressed="false" title="Wrap long lines to the width of the field"><svg class="icon when-off" viewBox="0 0 24 24" aria-hidden="true" data-lucide="wrap-text"><path d="M3 6h18"/><path d="M3 12h15a3 3 0 1 1 0 6h-4"/><path d="m16 16-2 2 2 2"/><path d="M3 18h7"/></svg><svg class="icon when-on" viewBox="0 0 24 24" aria-hidden="true" data-lucide="circle-check"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Wrap</button>
         <div class="split-button" id="expand-controls" hidden>
           <button type="button" id="expand-toggle" aria-expanded="false"><svg class="icon when-collapsed" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevrons-up-down"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><svg class="icon when-expanded" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevrons-down-up"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span class="when-collapsed">Expand all</span><span class="when-expanded">Collapse all</span></button>
           <button type="button" id="expand-menu-button" class="icon-only" popovertarget="expand-menu" aria-haspopup="menu"
@@ -211,6 +224,6 @@
     integrity="sha384-ctyn1nJHmrUzPGMF/9OFj4kWb28qMVVUo8mxOFFsucMChxe5/pHDOpj/EKKPzQOG"></script>
 
   <!-- App code. Modules run after the page and the libraries above have loaded. -->
-  <script type="module" src="js/main.js?v=2026-12-03.1"></script>
+  <script type="module" src="js/main.js?v=2026-12-03.2"></script>
 </body>
 </html>

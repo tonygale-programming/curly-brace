@@ -5,13 +5,21 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 3 December 2026
 
-Release `2026-12-03.1`.
+Releases `2026-12-03.1` to `2026-12-03.2`.
 
 **New**
+- **Text size**: a menu beside Indent (the Aa button) sets the code text to Small, Normal, Large or
+  Extra large: the field, its line numbers and the tree; the buttons stay as they are. It is remembered
+  in this browser and applied before the page draws, so the text never jumps. On a phone it is in ⋮ More.
 - **Remembers Format or Minify**: pasting JSON into the empty field, or opening a file, now does
   whichever of Format and Minify was pressed last, instead of always formatting. Someone who always
   minifies presses Minify once; it is remembered in this browser like the indent. Stringify and the
   Indent menu don't change it.
+
+**Behind the scenes**
+- `js/text-size.js` runs the Text size menu; the code's size lives in four CSS variables
+  (`--code-font-size`, `--code-line-height`, `--tree-line-height`, `--gutter-width`).
+- A menu that mixes buttons and choices (⋮ More) opens on its first item, not on a ticked choice.
 
 ## 2 December 2026
 

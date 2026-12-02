@@ -36,6 +36,7 @@ There are dozens of online JSON formatters. Curly Brace makes three promises:
 - Open a file (up to 10 MB) or drop it anywhere on the page; **Download** the result as `curly-brace.json` (or the opened file's name), or **Copy** it
 - `⌘Z` undoes every change to the field: Format, Minify, Stringify, Repair, Sample and Clear
 - Fits a phone: Download and Copy move up beside the other buttons, which wrap onto at most three rows; the rest go into a ⋮ menu
+- **Text size**: Small, Normal, Large or Extra large code text, for small screens and presentations
 - Light and dark themes: a first visit follows your system setting; the theme button switches and remembers it
 - **Works offline** and can be installed as an app (in Chrome or Edge: the install icon in the address bar)
 - Keyboard shortcuts: `⇧⌥F` Format, `⇧⌥M` Minify, `⇧⌥S` Stringify, `⇧⌥R` Repair, `⇧⌥T` Text / Tree, `⇧⌥W` Wrap, `/` Search the tree, `⌘O` Open, `⌘S` Download, `?` lists them all (`Shift+Alt` and `Ctrl` on Windows and Linux)
@@ -55,7 +56,7 @@ The page enforces this with a **Content Security Policy** (the first `<meta>` ta
 | `form-action 'none'` | No form can submit data anywhere |
 
 The two libraries and the fonts are served from this site too, so opening Curly Brace contacts no one else.
-Your settings (theme, indent, sort keys, wrap, Format or Minify) are kept in this browser. The JSON in the field is kept
+Your settings (theme, text size, indent, sort keys, wrap, Format or Minify) are kept in this browser. The JSON in the field is kept
 only for the open tab, so it survives a reload but is gone when you close the tab.
 
 **Check it yourself:** open the browser's developer tools, go to the **Network** tab, reload, and use
@@ -80,6 +81,7 @@ js/
   status-bar.js         the Valid / Invalid chip, the figures and the secret note under the field
   highlighter.js        colours one line of JSON
   tree-view.js          draws the collapsible tree and builds key paths
+  text-size.js          the Text size menu: the size of the code in the field and the tree
   tree-search.js        finds the keys and values that match a search, and the branches that lead to them
   tree-panel.js         the tree's controls: search, selecting a key, Copy path / value, Expand / Collapse and its levels menu
   sort-memory.js        remembers the key order from before sorting, so Sort keys off can restore it

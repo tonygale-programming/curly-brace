@@ -17,6 +17,7 @@ import { createStatusBar } from './status-bar.js';
 import { createTreePanel } from './tree-panel.js';
 import { createPopupMenu } from './popup-menu.js';
 import { createToolbarOverflow } from './toolbar-overflow.js';
+import { createTextSizeControl } from './text-size.js';
 import { createSortMemory } from './sort-memory.js';
 import { readFileAsText, acceptDroppedFiles } from './files.js';
 import { showToast, copyToClipboard, LONG_TOAST_MS } from './notifications.js';
@@ -558,6 +559,7 @@ function setUpPhoneLayout() {
 migrateOldSettings();
 bindEvents();
 restorePreferences();
+createTextSizeControl({ button: getElement('text-size-button'), menu: getElement('text-size-menu') });
 setUpPhoneLayout();
 loadInitialText();
 enableOfflineUse();

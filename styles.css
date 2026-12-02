@@ -128,8 +128,10 @@
   --icon-size: 16px;
   --border-width: 1.5px;
   --focus-width: 1.5px; /* focus ring thickness, and its gap from the control */
+  --code-font-size: 13px; /* the field and the tree; Text size changes these four */
   --code-line-height: 20px;
-  --gutter-width: 40px; /* line numbers */
+  --tree-line-height: 24px;
+  --gutter-width: 40px; /* line numbers, room for four digits */
 
   /* Shapes */
   --radius-pill: 999px;
@@ -148,6 +150,28 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+}
+
+/* Text size (js/text-size.js; the script in index.html applies a saved one before the page draws).
+   Normal has no attribute. Each line height keeps the 4px grid. */
+:root[data-text-size="small"] {
+  --code-font-size: 12px;
+  --code-line-height: 16px;
+  --tree-line-height: 20px;
+}
+
+:root[data-text-size="large"] {
+  --code-font-size: 15px;
+  --code-line-height: 24px;
+  --tree-line-height: 28px;
+  --gutter-width: 48px;
+}
+
+:root[data-text-size="extra-large"] {
+  --code-font-size: 18px;
+  --code-line-height: 28px;
+  --tree-line-height: 32px;
+  --gutter-width: 56px;
 }
 
 @media (pointer: coarse) {
@@ -624,7 +648,7 @@ button:disabled:hover {
 .editor-input {
   margin: 0;
   padding-block: var(--space-12);
-  font: 400 13px/var(--code-line-height) var(--font-code);
+  font: 400 var(--code-font-size)/var(--code-line-height) var(--font-code);
   font-variant-ligatures: none;
   tab-size: 2;
   white-space: pre;
@@ -860,7 +884,7 @@ button:disabled:hover {
 
 .tree {
   padding: var(--space-12) var(--space-16) var(--space-16);
-  font: 400 13px/24px var(--font-code);
+  font: 400 var(--code-font-size)/var(--tree-line-height) var(--font-code);
 }
 
 .tree summary {
