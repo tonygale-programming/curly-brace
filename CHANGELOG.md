@@ -5,14 +5,26 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 2 December 2026
 
-Release `2026-12-02.1`.
+Releases `2026-12-02.1` to `2026-12-02.3`.
+
+**New**
+- **A phone layout** (up to 860px wide; a wide screen is unchanged):
+  - The logo and the header buttons share one row, with the tagline below.
+  - Download and Copy move up from the status row and join the other buttons above the field.
+  - All those buttons form one group of at most three rows. What doesn't fit goes into a ⋮ More menu
+    at its end, the least used first (Sample, Clear, Repair, Stringify, Sort keys, Wrap, Indent,
+    Open file, Minify), and comes back when there is room. Format, Text · Tree, Expand all, Download
+    and Copy always stay.
+  - ⋮ shows each button's current state (Sort keys and Wrap get a check, Indent its three choices)
+    and greys out what can't be used yet. Shortcuts work as before.
 
 **Changed**
 - **Indent** opens the same kind of menu as the tree's levels instead of the browser's own dropdown,
   so it looks the same in every browser. A check marks the current choice, and the menu opens on it.
 
 **Behind the scenes**
-- `js/popup-menu.js` runs both menus: placing them under their button, the arrow keys, and closing
+- `js/toolbar-overflow.js` fits the group into three rows and builds ⋮ More from the buttons that moved.
+- `js/popup-menu.js` runs all the menus: placing them under their button, the arrow keys, and closing
   when focus leaves. The browser's popover does the rest (Escape, a click outside).
 
 ## 1 December 2026

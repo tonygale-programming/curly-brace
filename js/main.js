@@ -16,6 +16,7 @@ import { createErrorCard } from './error-card.js';
 import { createStatusBar } from './status-bar.js';
 import { createTreePanel } from './tree-panel.js';
 import { createPopupMenu } from './popup-menu.js';
+import { createToolbarOverflow } from './toolbar-overflow.js';
 import { createSortMemory } from './sort-memory.js';
 import { readFileAsText, acceptDroppedFiles } from './files.js';
 import { showToast, copyToClipboard, LONG_TOAST_MS } from './notifications.js';
@@ -503,8 +504,36 @@ function loadInitialText() {
   refresh();
 }
 
+/* ---------- Phone layout ---------- */
+
+// The same width as the phone styles in styles.css
+const PHONE_LAYOUT = window.matchMedia('(max-width: 860px)');
+
+/**
+ * On a phone, Download and Copy join the buttons above the field, where the thumb and eye already are,
+ * and that whole group wraps onto at most three rows; what doesn't fit goes into ⋮ More.
+ */
+function setUpPhoneLayout() {
+  const controls = getElement('controls');
+  const resultButtons = getElement('result-buttons');
+  const moreButton = getElement('more-button');
+  const homeOfResultButtons = resultButtons.parentElement;
+
+  function placeResultButtons() {
+    if (PHONE_LAYOUT.matches) controls.insertBefore(resultButtons, moreButton);
+    else homeOfResultButtons.append(resultButtons);
+  }
+  placeResultButtons();
+  PHONE_LAYOUT.addEventListener('change', placeResultButtons);
+
+  createToolbarOverflow({
+    container: controls, moreButton, menu: getElement('more-menu'), maxRows: 3, phoneLayout: PHONE_LAYOUT,
+  });
+}
+
 migrateOldSettings();
 bindEvents();
 restorePreferences();
+setUpPhoneLayout();
 loadInitialText();
 enableOfflineUse();

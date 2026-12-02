@@ -1,5 +1,5 @@
 /**
- * A small menu that opens under its button: the Indent choices and the tree's levels.
+ * A small menu that opens under its button: the Indent choices, the tree's levels, and ⋮ More.
  *
  * The browser shows and hides it (the `popover` attribute, opened by the button's `popovertarget`),
  * including Escape and clicks outside. This module places it under the button, moves through it
@@ -8,29 +8,37 @@
 
 /**
  * @param menu the element with role="menu" and the popover attribute; its items carry data-value
+ *             (read each time it opens, so a menu may rebuild its items in a beforetoggle listener)
  * @param button the button that opens it; focus returns there after a choice
  * @param anchor the element the menu lines up under (the button, or the pill it is part of)
  * @param onChoose called with the chosen item's data-value
  * @returns { setChosen(value) } marks one item of a menu of choices (role="menuitemradio") as chosen
  */
 export function createPopupMenu({ menu, button, anchor = button, onChoose }) {
-  const items = [...menu.querySelectorAll('[data-value]')];
+  // Disabled items can't take focus, so the arrow keys skip them
+  const getItems = () => [...menu.querySelectorAll('[data-value]:not(:disabled)')];
 
   function placeUnderAnchor(event) {
     if (event.newState !== 'open') return;
     const anchorBox = anchor.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth;
     menu.style.top = `${anchorBox.bottom}px`;
-    menu.style.left = `${anchorBox.left}px`;
+    // On the right half of the window the menu opens leftwards, so it never runs off the edge
+    const opensLeftwards = anchorBox.left > viewportWidth / 2;
+    menu.style.left = opensLeftwards ? 'auto' : `${anchorBox.left}px`;
+    menu.style.right = opensLeftwards ? `${viewportWidth - anchorBox.right}px` : 'auto';
   }
 
-  // The chosen item gets focus, or the first one in a menu of actions
+  // In a menu of choices the chosen one gets focus; otherwise the first item
   function focusFirstItem(event) {
     if (event.newState !== 'open') return;
-    const chosenItem = items.find((item) => item.getAttribute('aria-checked') === 'true');
-    (chosenItem ?? items[0]).focus();
+    const items = getItems();
+    const chosenItem = items.find((item) => item.matches('[role="menuitemradio"][aria-checked="true"]'));
+    (chosenItem ?? items[0])?.focus();
   }
 
   function moveThroughItems(event) {
+    const items = getItems();
     const index = items.indexOf(document.activeElement);
     const targets = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: items.length - 1 };
     if (!(event.key in targets)) return;
@@ -41,8 +49,11 @@ export function createPopupMenu({ menu, button, anchor = button, onChoose }) {
   function choose(event) {
     const item = event.target.closest('[data-value]');
     if (!item) return;
-    menu.hidePopover();
-    button.focus();
+    // The ⋮ menu also chooses through a closed menu whose button is out of sight; then focus stays on ⋮
+    if (menu.matches(':popover-open')) {
+      menu.hidePopover();
+      button.focus();
+    }
     onChoose(item.dataset.value);
   }
 
@@ -59,7 +70,7 @@ export function createPopupMenu({ menu, button, anchor = button, onChoose }) {
 
   return {
     setChosen(value) {
-      for (const item of items) item.setAttribute('aria-checked', String(item.dataset.value === value));
+      for (const item of menu.querySelectorAll('[data-value]')) item.setAttribute('aria-checked', String(item.dataset.value === value));
     },
   };
 }

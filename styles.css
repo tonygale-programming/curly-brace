@@ -226,6 +226,20 @@ body {
   flex: 1;
 }
 
+/* The buttons above the field: two rows on a wide screen (one group that wraps on a phone, below) */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* On a phone, what doesn't fit moves into ⋮ More (js/toolbar-overflow.js);
+   the ⋮ button only shows while it holds something */
+[data-overflow].is-in-overflow,
+.more-button:not(.is-needed) {
+  display: none;
+}
+
 /* Buttons that belong together and should wrap as one unit */
 .button-group {
   display: flex;
@@ -448,7 +462,7 @@ button:disabled:hover {
   }
 }
 
-/* ---------- Menus: Indent, and the levels beside Expand all ---------- */
+/* ---------- Menus: Indent, the levels beside Expand all, and ⋮ More ---------- */
 
 /* Two buttons joined into one pill; their borders overlap in the middle */
 .split-button {
@@ -506,11 +520,22 @@ button:disabled:hover {
   outline-offset: calc(-1 * var(--focus-width) * 2);
 }
 
-/* In a menu of choices, a check marks the chosen one; the others keep its space so the labels line up */
-.menu [role="menuitemradio"] {
-  padding-left: var(--space-8);
+/* In ⋮ More: a line between groups, and the name of a group of choices such as Indent */
+.menu-divider {
+  height: 1px;
+  margin: var(--space-4) 0;
+  background: var(--border-subtle);
 }
 
+.menu-heading {
+  padding: var(--space-4) var(--space-12) 0;
+  color: var(--text-muted);
+  font: 600 11px/16px var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* In a menu of choices, a check marks the chosen one; the others keep its space so the labels line up */
 .menu [aria-checked="false"] > .icon {
   visibility: hidden;
 }
@@ -1065,6 +1090,34 @@ kbd {
   }
 
   .app-header .ghost > span {
+    display: none;
+  }
+
+  /* The logo and the header buttons share the first row; the tagline gets the row below */
+  .brand {
+    display: contents;
+  }
+
+  .brand-tagline {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  /* All the buttons above the field, Download and Copy included, are one group that wraps
+     onto at most three rows; js/toolbar-overflow.js moves the rest into ⋮ More */
+  .controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .controls > .toolbar,
+  .controls > .button-group {
+    display: contents;
+  }
+
+  .controls .toolbar-gap {
     display: none;
   }
 }

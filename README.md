@@ -35,6 +35,7 @@ There are dozens of online JSON formatters. Curly Brace makes three promises:
 - Tree view; click a key to copy its path (for example `$.order.items[0].sku`) or its value; open it to 1, 2 or 3 levels, or all
 - Open a file (up to 10 MB) or drop it anywhere on the page; **Download** the result as `curly-brace.json` (or the opened file's name), or **Copy** it
 - `⌘Z` undoes every change to the field: Format, Minify, Stringify, Repair, Sample and Clear
+- Fits a phone: Download and Copy move up beside the other buttons, which wrap onto at most three rows; the rest go into a ⋮ menu
 - Light and dark themes: a first visit follows your system setting; the theme button switches and remembers it
 - **Works offline** and can be installed as an app (in Chrome or Edge: the install icon in the address bar)
 - Keyboard shortcuts: `⇧⌥F` Format, `⇧⌥M` Minify, `⇧⌥S` Stringify, `⇧⌥R` Repair, `⇧⌥T` Text / Tree, `⇧⌥W` Wrap, `⌘O` Open, `⌘S` Download, `?` lists them all (`Shift+Alt` and `Ctrl` on Windows and Linux)
@@ -83,7 +84,8 @@ js/
   sort-memory.js        remembers the key order from before sorting, so Sort keys off can restore it
   files.js              reads an opened or dropped file (up to 10 MB)
   notifications.js      toast messages and copying to the clipboard
-  popup-menu.js         the small menus under a button: Indent, and the tree's levels
+  popup-menu.js         the small menus under a button: Indent, the tree's levels, ⋮ More
+  toolbar-overflow.js   on a phone, fits the buttons into three rows and moves the rest into ⋮ More
   storage.js            settings in this browser; the field's text for this tab only
   theme.js              the light / dark theme button
   download.js           saves the JSON as a file, made inside the browser
