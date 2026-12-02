@@ -38,7 +38,8 @@ Plain HTML, CSS and JavaScript modules, no build step, no server.
 - **Menus** (Indent, the tree's levels, ⋮) are popovers made by `js/popup-menu.js`, not native `<select>`s,
   so they look the same everywhere; a menu of choices ticks the current one.
 - **Tree view**: one Expand all / Collapse all button with a ▾ beside it for a menu of levels (1 · 2 · 3 · All),
-  chosen on 1 December 2026; Format, Minify, Stringify and Indent are disabled there.
+  chosen on 1 December 2026, and a search bar at its top (`/` jumps there) that shows only matching branches;
+  Format, Minify, Stringify and Indent are disabled there.
 - **The field's text is kept for the open tab only** (sessionStorage); settings stay in localStorage.
 - **Tab icon**: Tony's yellow circle with a 2px outline (`icons/icon.svg`); the installed-app PNGs stay as they are.
 - **Shortcuts** live in one list in `js/main.js` (`SHORTCUTS`). Use Shift+Option/Alt + letter; only use ⌘/Ctrl

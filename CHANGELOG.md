@@ -5,9 +5,14 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 2 December 2026
 
-Releases `2026-12-02.1` to `2026-12-02.4`.
+Releases `2026-12-02.1` to `2026-12-02.5`.
 
 **New**
+- **Search in the tree**: a search box at the top of the tree view shows only the keys and values that
+  contain the text (ignoring case), with the branches that lead to them opened and the text marked in
+  yellow. It counts the matches ("2 matches", "No matches"), stops drawing at 1,000, and finds matches
+  inside branches that were never opened. `/` opens the tree and jumps to the box; Escape or × clears it.
+  The search stays while the JSON changes, so a log can be edited and searched again.
 - **A phone layout** for screens 640px wide and less; tablets and wider screens keep the two rows
   (release `.3` used it up to 860px, `.4` brought the tablet look back):
   - The logo and the header buttons share one row, with the tagline below.
@@ -24,6 +29,7 @@ Releases `2026-12-02.1` to `2026-12-02.4`.
   so it looks the same in every browser. A check marks the current choice, and the menu opens on it.
 
 **Behind the scenes**
+- `js/tree-search.js` finds the matches in the parsed data, so it doesn't depend on what the tree has drawn.
 - `js/toolbar-overflow.js` fits the group into three rows and builds ⋮ More from the buttons that moved.
 - `js/popup-menu.js` runs all the menus: placing them under their button, the arrow keys, and closing
   when focus leaves. The browser's popover does the rest (Escape, a click outside).

@@ -89,6 +89,10 @@ const statusBar = createStatusBar({
 const treePanel = createTreePanel({
   view: getElement('tree-view'),
   root: getElement('tree-root'),
+  searchBar: getElement('tree-search'),
+  searchInput: getElement('tree-search-input'),
+  searchCount: getElement('tree-search-count'),
+  searchClearButton: getElement('tree-search-clear'),
   pathBar: getElement('path-bar'),
   selectedPath: getElement('selected-path'),
   expandControls: getElement('expand-controls'),
@@ -400,6 +404,13 @@ function toggleView() {
   if (!elements.treeTab.disabled) showView(state.view === 'tree' ? 'text' : 'tree');
 }
 
+/** Opens the tree, if the JSON is valid, and puts the cursor in its search box. */
+function searchTree() {
+  if (elements.treeTab.disabled) return;
+  showView('tree');
+  treePanel.focusSearch();
+}
+
 /* ---------- Download and Copy ---------- */
 
 function downloadField() {
@@ -436,6 +447,8 @@ const SHORTCUTS = [
     keys: [{ command: true, key: 'S', code: 'KeyS' }] },
   { group: 'View', label: 'Switch Text / Tree', run: toggleView,
     keys: [{ shift: true, option: true, key: 'T', code: 'KeyT' }] },
+  { group: 'View', label: 'Search the tree', run: searchTree, notWhileTyping: true,
+    keys: [{ key: '/', character: '/' }] },
   { group: 'View', label: 'Wrap long lines', button: elements.wrapButton, run: () => press(elements.wrapButton),
     keys: [{ shift: true, option: true, key: 'W', code: 'KeyW' }] },
   { group: 'View', label: 'Show shortcuts', button: elements.shortcutsButton,

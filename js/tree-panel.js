@@ -1,5 +1,5 @@
 /**
- * The tree view and its controls: showing the tree for the current JSON, selecting a key,
+ * The tree view and its controls: showing the tree for the current JSON, searching it, selecting a key,
  * the path bar with Copy path and Copy value, and the Expand all / Collapse all button with its
  * menu of levels (1, 2, 3, All).
  * The tree itself is drawn by tree-view.js.
@@ -8,34 +8,56 @@ import { renderTree, expandToLevel, selectNode, EXPAND_ALL_LIMIT } from './tree-
 import { stringifyJson } from './json-engine.js';
 import { showToast, copyToClipboard } from './notifications.js';
 import { createPopupMenu } from './popup-menu.js';
+import { findMatches } from './tree-search.js';
+
+const SEARCH_DELAY_MS = 150; // wait for a pause in typing before searching a big file
 
 /**
- * @param elements { view, root, pathBar, selectedPath, expandControls, expandToggle, expandMenuButton, expandMenu,
- *                   copyPathButton, copyValueButton }
+ * @param elements { view, root, searchBar, searchInput, searchCount, searchClearButton, pathBar, selectedPath, expandControls,
+ *                   expandToggle, expandMenuButton, expandMenu, copyPathButton, copyValueButton }
  * @param getIndent returns the indent chosen in the toolbar, used by Copy value
  */
 export function createTreePanel(elements, { getIndent }) {
   const {
-    view, root, pathBar, selectedPath, expandControls, expandToggle, expandMenuButton, expandMenu,
-    copyPathButton, copyValueButton,
+    view, root, searchBar, searchInput, searchCount, searchClearButton, pathBar, selectedPath, expandControls,
+    expandToggle, expandMenuButton, expandMenu, copyPathButton, copyValueButton,
   } = elements;
   let shownText = null;
+  let shownData;
   let selectedValue;
+  let searchTimer;
 
-  /** Shows or hides the tree with its path bar and Expand controls. */
+  /** Shows or hides the tree with its search box, path bar and Expand controls. */
   function setVisible(isVisible) {
     view.hidden = !isVisible;
+    searchBar.hidden = !isVisible;
     pathBar.hidden = !isVisible;
     expandControls.hidden = !isVisible;
   }
 
-  /** Draws the tree for this JSON. Switching views back and forth keeps the tree as it was. */
+  /** Draws the tree for this JSON, searched if there is search text. Switching views keeps the tree as it was. */
   function show(data, sourceText) {
     if (sourceText === shownText) return;
     shownText = sourceText;
-    renderTree(root, data);
+    shownData = data;
+    draw();
+  }
+
+  function describeMatches({ matchCount, isLimited }) {
+    if (isLimited) return `First ${matchCount.toLocaleString()} matches`;
+    if (matchCount === 0) return 'No matches';
+    return matchCount === 1 ? '1 match' : `${matchCount.toLocaleString()} matches`;
+  }
+
+  /** Draws the whole tree, or with search text only the branches that lead to a match. */
+  function draw() {
+    const query = searchInput.value.trim();
+    const search = query ? findMatches(shownData, query) : null;
+    renderTree(root, shownData, search);
+    searchCount.textContent = search ? describeMatches(search) : '';
+    searchClearButton.hidden = !searchInput.value;
     selectedPath.textContent = '$';
-    selectedValue = data;
+    selectedValue = shownData;
     expandToggle.setAttribute('aria-expanded', 'false');
     // A single value such as 42 or "text" has nothing to open
     const hasNothingToOpen = !root.querySelector('details');
@@ -72,6 +94,37 @@ export function createTreePanel(elements, { getIndent }) {
     expandTo(isExpanded ? 1 : Infinity);
   }
 
+  function searchAfterPause() {
+    searchClearButton.hidden = !searchInput.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(draw, SEARCH_DELAY_MS);
+  }
+
+  function clearSearch() {
+    searchInput.value = '';
+    clearTimeout(searchTimer);
+    draw();
+  }
+
+  // Escape clears the search, then a second Escape leaves the box
+  function handleSearchKeys(event) {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    if (searchInput.value) clearSearch();
+    else searchInput.blur();
+  }
+
+  function focusSearch() {
+    searchInput.focus();
+    searchInput.select();
+  }
+
+  searchInput.addEventListener('input', searchAfterPause);
+  searchInput.addEventListener('keydown', handleSearchKeys);
+  searchClearButton.addEventListener('click', () => {
+    clearSearch();
+    searchInput.focus();
+  });
   root.addEventListener('click', selectKey);
   root.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') selectKey(event);
@@ -87,5 +140,5 @@ export function createTreePanel(elements, { getIndent }) {
     onChoose: (level) => expandTo(level === 'all' ? Infinity : Number(level)),
   });
 
-  return { setVisible, show };
+  return { setVisible, show, focusSearch };
 }

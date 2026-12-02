@@ -3,6 +3,9 @@
  *
  * Each object or array is a <details> element. Its children are only built the first
  * time it opens, so even very large documents render quickly.
+ *
+ * With a search (from tree-search.js), it draws only the branches that lead to a match, opened,
+ * and marks the search text in keys and values.
  */
 import { escapeHtml } from './html.js';
 import { isPrimitive, getNumberText } from './json-engine.js';
@@ -19,6 +22,9 @@ const containerData = new WeakMap();
 // Row or <summary> element → the value it shows, for "Copy value"
 const rowValues = new WeakMap();
 
+// The search the tree is drawn with ({ needle, shownKeys } from findMatches), or null for the whole tree
+let activeSearch = null;
+
 /** Builds a JSONPath-style path such as $.order.items[0]["first name"]. */
 function getChildPath(parentPath, key, parentIsArray) {
   if (parentIsArray) return `${parentPath}[${key}]`;
@@ -30,19 +36,37 @@ function countChildren(value) {
   return Array.isArray(value) ? value.length : Object.keys(value).length;
 }
 
+/** Escapes the text and wraps each place the search text appears in <mark>. */
+function markMatches(text) {
+  const needle = activeSearch?.needle;
+  if (!needle) return escapeHtml(text);
+  const lowerText = text.toLowerCase();
+  let html = '';
+  let start = 0;
+  let index = lowerText.indexOf(needle);
+  while (index !== -1) {
+    html += `${escapeHtml(text.slice(start, index))}<mark>${escapeHtml(text.slice(index, index + needle.length))}</mark>`;
+    start = index + needle.length;
+    index = lowerText.indexOf(needle, start);
+  }
+  return html + escapeHtml(text.slice(start));
+}
+
 function keyHtml(key, isArrayIndex) {
   if (key === undefined) return '<span class="tree-key" tabindex="0">$</span> ';
 
   const label = isArrayIndex ? String(key) : JSON.stringify(key);
   const cssClass = isArrayIndex ? 'tree-key array-index' : 'tree-key';
-  return `<span class="${cssClass}" tabindex="0">${escapeHtml(label)}</span><span class="token-punctuation">: </span>`;
+  // Array positions are not searched, so they are never marked
+  const labelHtml = isArrayIndex ? escapeHtml(label) : markMatches(label);
+  return `<span class="${cssClass}" tabindex="0">${labelHtml}</span><span class="token-punctuation">: </span>`;
 }
 
 function primitiveHtml(value) {
-  if (value === null) return '<span class="token-null">null</span>';
-  if (typeof value === 'string') return `<span class="token-string">${escapeHtml(JSON.stringify(value))}</span>`;
-  if (typeof value === 'boolean') return `<span class="token-boolean">${value}</span>`;
-  return `<span class="token-number">${escapeHtml(getNumberText(value))}</span>`;
+  if (value === null) return `<span class="token-null">${markMatches('null')}</span>`;
+  if (typeof value === 'string') return `<span class="token-string">${markMatches(JSON.stringify(value))}</span>`;
+  if (typeof value === 'boolean') return `<span class="token-boolean">${markMatches(String(value))}</span>`;
+  return `<span class="token-number">${markMatches(getNumberText(value))}</span>`;
 }
 
 function containerSummaryHtml(key, value, isArrayIndex) {
@@ -80,8 +104,11 @@ function createContainer({ key, value, path, depth, isArrayIndex }) {
     if (container.open) renderChildren(container);
   });
 
-  const isSmallAndNearTop = depth < AUTO_EXPAND_DEPTH && countChildren(value) <= AUTO_EXPAND_MAX_CHILDREN;
-  if (isSmallAndNearTop) {
+  // While searching, the branches that lead to a match open; otherwise the small ones near the top do
+  const opensAtFirst = activeSearch
+    ? activeSearch.shownKeys.has(value)
+    : depth < AUTO_EXPAND_DEPTH && countChildren(value) <= AUTO_EXPAND_MAX_CHILDREN;
+  if (opensAtFirst) {
     renderChildren(container);
     container.open = true;
   }
@@ -102,7 +129,8 @@ function renderChildren(container) {
   const childList = document.createElement('div');
   childList.className = 'tree-children';
 
-  for (const key of Object.keys(value)) {
+  const keys = activeSearch?.shownKeys.get(value) ?? Object.keys(value);
+  for (const key of keys) {
     childList.append(createNode({
       key,
       value: value[key],
@@ -114,7 +142,9 @@ function renderChildren(container) {
   container.append(childList);
 }
 
-export function renderTree(rootElement, data) {
+/** Draws the tree; with a search from findMatches, only the branches that lead to its matches. */
+export function renderTree(rootElement, data, search = null) {
+  activeSearch = search?.needle ? search : null;
   const rootNode = createNode({ key: undefined, value: data, path: '$', depth: 0, isArrayIndex: false });
   rootElement.replaceChildren(rootNode);
 }

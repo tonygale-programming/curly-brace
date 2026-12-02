@@ -802,6 +802,56 @@ button:disabled:hover {
 
 /* ---------- Tree ---------- */
 
+/* Search in the tree: a bar at the top of the field, like the path bar at the bottom */
+.tree-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-12) var(--space-4) var(--space-16);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+}
+
+.tree-search input {
+  flex: 1;
+  min-width: 0;
+  height: var(--chip-height);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: 400 13px/16px var(--font-ui);
+}
+
+.tree-search input::placeholder {
+  color: var(--text-muted);
+}
+
+/* The browser's own × differs between browsers (blue in Chrome); the bar has its own Clear button */
+.tree-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.tree-search .icon-only {
+  width: var(--chip-height);
+  height: var(--chip-height);
+}
+
+.tree-search-count {
+  flex: none;
+  font: 400 12px/16px var(--font-ui);
+}
+
+/* The search text, wherever it appears in a key or value */
+.tree mark {
+  border-radius: var(--radius-small);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
 .tree-view {
   flex: 1;
   min-height: 0;
