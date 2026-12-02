@@ -20,7 +20,6 @@ Each is small (S = an hour or two, M = about a day).
 
 | Idea | Why it helps | How, simply | Size |
 |---|---|---|---|
-| **Remember the output mode** | Someone who always minifies has to click Minify every visit | Remember the last of Format / Minify for paste and open, like the indent setting | S |
 | **Keyboard navigation** | Moving through the tree with the mouse only is slow | Arrow keys in the tree (open, close, next, previous) and between Text · Tree | M |
 | **Text size** | Small screens and presentations need bigger code text | `A−` / `A+` changes one CSS variable for code size; remembered like the theme | S |
 
@@ -36,7 +35,7 @@ Parsing in a Web Worker and drawing only the visible lines would lift the limit.
 
 ## Done
 
-Decided: IBM Plex stays (free, SIL Open Font License), Roboto is dropped. Built (see CHANGELOG.md): Search in the tree, Expand to level 1 · 2 · 3 · All, JSON Lines, Secret detection, design system synced with the live app, installed-app icons matching the tab icon, Cursor position in the status row, Wrap long lines, Download as file, Copy a value from the tree, Drop a file anywhere, Keyboard shortcuts and their list, "Show in input" for errors, one Expand / Collapse button, Stringify. `⌘Z` undoes Clear, Sample and Repair, so toasts need no Undo button. Input / Result tabs on phones are no longer needed, because there is only one field.
+Decided: IBM Plex stays (free, SIL Open Font License), Roboto is dropped. Built (see CHANGELOG.md): Remember the output mode (Format or Minify), Search in the tree, Expand to level 1 · 2 · 3 · All, JSON Lines, Secret detection, design system synced with the live app, installed-app icons matching the tab icon, Cursor position in the status row, Wrap long lines, Download as file, Copy a value from the tree, Drop a file anywhere, Keyboard shortcuts and their list, "Show in input" for errors, one Expand / Collapse button, Stringify. `⌘Z` undoes Clear, Sample and Repair, so toasts need no Undo button. Input / Result tabs on phones are no longer needed, because there is only one field.
 
 ## Phase 2: messy real-world JSON
 

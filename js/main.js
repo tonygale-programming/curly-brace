@@ -221,6 +221,17 @@ function buildOutput(data, action, isJsonLines = false) {
   return stringifyJson(orderedData, getIndent());
 }
 
+/** Format or Minify, whichever was pressed last; pasting and opening JSON do it again. Format at first. */
+function rememberedOutput() {
+  return loadSetting('output') === 'minify' ? 'minify' : 'format';
+}
+
+/** The Format and Minify buttons: do it, and remember it for the next paste or file. */
+function formatOrMinify(action) {
+  saveSetting('output', action);
+  applyAction(action);
+}
+
 /** Rewrites the field as formatted, minified or stringified JSON. */
 function applyAction(action) {
   refresh();
@@ -293,15 +304,15 @@ function toggleSortKeys() {
 }
 
 /**
- * Pasting into an empty field, or over all of its text, formats it straight away;
- * one Undo brings back what was pasted.
+ * Pasting into an empty field, or over all of its text, formats it straight away (or minifies it, if
+ * Minify was pressed last); one Undo brings back what was pasted.
  */
 function handlePaste() {
   if (getFieldText().trim() && !editor.isAllSelected()) return;
   // The pasted text arrives after this event, so wait for it.
   setTimeout(() => {
     refresh();
-    if (state.parsed) applyAction('format');
+    if (state.parsed) applyAction(rememberedOutput());
   }, 0);
 }
 
@@ -354,7 +365,7 @@ async function openFile(file) {
     const text = await readFileAsText(file);
     state.fileName = file.name;
     replaceFieldText(text);
-    if (state.parsed) applyAction('format');
+    if (state.parsed) applyAction(rememberedOutput());
     showToast(`Opened ${file.name}`);
   } catch (error) {
     showToast(error.message, { durationMs: LONG_TOAST_MS });
@@ -467,8 +478,8 @@ function bindEvents() {
   });
   elements.input.addEventListener('paste', handlePaste);
 
-  elements.formatButton.addEventListener('click', () => applyAction('format'));
-  elements.minifyButton.addEventListener('click', () => applyAction('minify'));
+  elements.formatButton.addEventListener('click', () => formatOrMinify('format'));
+  elements.minifyButton.addEventListener('click', () => formatOrMinify('minify'));
   elements.stringifyButton.addEventListener('click', () => applyAction('stringify'));
   elements.sortKeysButton.addEventListener('click', toggleSortKeys);
   elements.wrapButton.addEventListener('click', toggleWrapping);

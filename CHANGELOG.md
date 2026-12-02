@@ -3,6 +3,16 @@
 What changed in Curly Brace (called Brace until 17 November 2026), day by day. Newest first. Each day lists what people using the site would notice,
 then changes behind the scenes. Release versions match the `?v=` value in `index.html`.
 
+## 3 December 2026
+
+Release `2026-12-03.1`.
+
+**New**
+- **Remembers Format or Minify**: pasting JSON into the empty field, or opening a file, now does
+  whichever of Format and Minify was pressed last, instead of always formatting. Someone who always
+  minifies presses Minify once; it is remembered in this browser like the indent. Stringify and the
+  Indent menu don't change it.
+
 ## 2 December 2026
 
 Releases `2026-12-02.1` to `2026-12-02.5`.

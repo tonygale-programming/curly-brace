@@ -20,7 +20,7 @@ There are dozens of online JSON formatters. Curly Brace makes three promises:
 
 ## Features
 
-- **One field**: paste, then **Format** (2 spaces, 4 spaces or tabs), **Minify** or **Stringify** rewrite it in place; `Ctrl/⌘ + Z` goes back
+- **One field**: paste, then **Format** (2 spaces, 4 spaces or tabs), **Minify** or **Stringify** rewrite it in place; `Ctrl/⌘ + Z` goes back. Pasting or opening a file does whichever of Format and Minify you pressed last
 - Pasting into an empty field, or over all of its text, formats it straight away
 - Line numbers and coloured JSON in the field itself; the line with an error is marked
 - **Wrap** long lines to the field's width (remembered), and the cursor's line and column (`Ln 12, Col 5`) under the field
@@ -55,7 +55,7 @@ The page enforces this with a **Content Security Policy** (the first `<meta>` ta
 | `form-action 'none'` | No form can submit data anywhere |
 
 The two libraries and the fonts are served from this site too, so opening Curly Brace contacts no one else.
-Your settings (theme, indent, sort keys, wrap) are kept in this browser. The JSON in the field is kept
+Your settings (theme, indent, sort keys, wrap, Format or Minify) are kept in this browser. The JSON in the field is kept
 only for the open tab, so it survives a reload but is gone when you close the tab.
 
 **Check it yourself:** open the browser's developer tools, go to the **Network** tab, reload, and use
