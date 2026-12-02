@@ -5,10 +5,11 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 2 December 2026
 
-Releases `2026-12-02.1` to `2026-12-02.3`.
+Releases `2026-12-02.1` to `2026-12-02.4`.
 
 **New**
-- **A phone layout** (up to 860px wide; a wide screen is unchanged):
+- **A phone layout** for screens 640px wide and less; tablets and wider screens keep the two rows
+  (release `.3` used it up to 860px, `.4` brought the tablet look back):
   - The logo and the header buttons share one row, with the tagline below.
   - Download and Copy move up from the status row and join the other buttons above the field.
   - All those buttons form one group of at most three rows. What doesn't fit goes into a ⋮ More menu

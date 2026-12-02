@@ -506,8 +506,8 @@ function loadInitialText() {
 
 /* ---------- Phone layout ---------- */
 
-// The same width as the phone styles in styles.css
-const PHONE_LAYOUT = window.matchMedia('(max-width: 860px)');
+// The same width as the phone styles in styles.css (wider screens, tablets included, keep two rows)
+const PHONE_LAYOUT = window.matchMedia('(max-width: 640px)');
 
 /**
  * On a phone, Download and Copy join the buttons above the field, where the thumb and eye already are,

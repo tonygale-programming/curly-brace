@@ -226,11 +226,12 @@ body {
   flex: 1;
 }
 
-/* The buttons above the field: two rows on a wide screen (one group that wraps on a phone, below) */
+/* The buttons above the field: two rows (one group that wraps on a phone, below),
+   as far apart as everything else in the page */
 .controls {
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
+  gap: inherit;
 }
 
 /* On a phone, what doesn't fit moves into ⋮ More (js/toolbar-overflow.js);
@@ -1092,7 +1093,10 @@ kbd {
   .app-header .ghost > span {
     display: none;
   }
+}
 
+/* Phones: keep in step with PHONE_LAYOUT in js/main.js */
+@media (max-width: 640px) {
   /* The logo and the header buttons share the first row; the tagline gets the row below */
   .brand {
     display: contents;

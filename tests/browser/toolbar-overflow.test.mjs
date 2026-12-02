@@ -1,4 +1,4 @@
-// The phone layout: the logo and header buttons on one row, and all the buttons above the field
+// The phone layout (640px wide and less): the logo and header buttons on one row, and all the buttons above the field
 // (Download and Copy included) in one group of at most three rows, with the rest in ⋮ More.
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,6 +12,7 @@ let site;
 
 const PHONE = { width: 375, height: 700 };
 const SMALL_PHONE = { width: 320, height: 640 };
+const TABLET = { width: 768, height: 800 };
 const DESKTOP = { width: 1280, height: 800 };
 
 before(async () => {
@@ -29,6 +30,10 @@ beforeEach(async () => {
 
 const menuItem = (page, label) => page.locator(`#more-menu [data-value]:text-is("${label}")`);
 const topOf = (page, selector) => page.$eval(selector, (element) => Math.round(element.getBoundingClientRect().top));
+const middleOf = (page, selector) => page.$eval(selector, (element) => {
+  const box = element.getBoundingClientRect();
+  return Math.round(box.top + box.height / 2);
+});
 const rowsOfControls = (page) => page.$eval('#controls', (controls) => {
   const style = getComputedStyle(controls);
   const rowHeight = parseFloat(style.getPropertyValue('--control-height'));
@@ -51,12 +56,22 @@ test('on a phone: logo and header buttons on one row, buttons in three rows with
 
   // On a wide screen everything is back where it was, and ⋮ goes away
   await page.setViewportSize(DESKTOP);
-  await page.waitForFunction(() => !document.getElementById('more-button').checkVisibility());
-  assert.equal(await page.$eval('#download-button', (button) => Boolean(button.closest('.status-bar'))), true);
+  await page.waitForFunction(() => document.getElementById('download-button').closest('.status-bar'));
+  assert.equal(await page.isVisible('#more-button'), false);
   for (const id of ['#sample-button', '#stringify-button', '#clear-button', '#sort-keys-button']) {
     assert.equal(await page.isVisible(id), true, `${id} is back`);
   }
   assert.deepEqual(consoleErrors, []);
+});
+
+test('a tablet (641 to 860px) keeps the two rows, with Download and Copy in the status row', async () => {
+  const { page } = site;
+  await page.setViewportSize(TABLET);
+  await page.waitForFunction(() => document.getElementById('download-button').closest('.status-bar'));
+  assert.equal(await page.isVisible('#more-button'), false);
+  assert.equal(await page.$$eval('.is-in-overflow', (elements) => elements.length), 0);
+  assert.ok(await topOf(page, '#open-file-button') > await topOf(page, '#format-button'), 'two rows');
+  assert.ok(Math.abs(await middleOf(page, '.brand-tagline') - await middleOf(page, '.brand-mark')) < 4, 'tagline beside the logo');
 });
 
 test('⋮ presses the real buttons: Sort keys on and off, and Indent choices', async () => {

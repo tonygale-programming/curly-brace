@@ -30,7 +30,8 @@ Plain HTML, CSS and JavaScript modules, no build step, no server.
   uses a dot, not an icon; the logo is `{Curly Brace}` with Lucide's braces; no privacy line in the header (for now).
 - **Toasts are plain text**, no Undo or other buttons: `⌘Z` undoes every change to the field.
 - **Header buttons are borderless** (Shortcuts, GitHub, theme); so are Copy path / Copy value in the tree.
-- **Phone layout** (`max-width: 860px`, in `styles.css` and `PHONE_LAYOUT` in `js/main.js`; wide screens unchanged):
+- **Phone layout** (`max-width: 640px`, in `styles.css` and `PHONE_LAYOUT` in `js/main.js`; from 641px up, tablets
+  included, the two rows stay as on desktop, decided on 2 December 2026):
   logo and header buttons on one row, tagline below; Download and Copy join the buttons above the field, and
   that group wraps onto at most three rows. Buttons with `data-overflow="<rank>"` move into a vertical ⋮ menu,
   rank 1 first (`js/toolbar-overflow.js`); Format, Text · Tree, Expand all, Download and Copy never move.
