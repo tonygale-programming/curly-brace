@@ -60,16 +60,18 @@ export function createToolbarOverflow({ container, moreButton, menu, maxRows, ph
     return item;
   }
 
-  function createDivider() {
+  /** Adds a divider, but never at the top or right after another one (two choice groups in a row share one). */
+  function addDivider() {
+    if (!menu.lastElementChild || menu.lastElementChild.matches('.menu-divider')) return;
     const divider = document.createElement('div');
     divider.className = 'menu-divider';
     divider.setAttribute('role', 'separator');
-    return divider;
+    menu.append(divider);
   }
 
   /** A control with its own menu (Indent) shows that menu's choices under a heading. */
   function addChoices(control, choicesMenu) {
-    if (menu.childElementCount > 0) menu.append(createDivider());
+    addDivider();
     const heading = document.createElement('div');
     heading.className = 'menu-heading';
     heading.setAttribute('role', 'presentation');
@@ -87,7 +89,7 @@ export function createToolbarOverflow({ container, moreButton, menu, maxRows, ph
         checked: choice.getAttribute('aria-checked'),
       }));
     }
-    menu.append(createDivider());
+    addDivider();
   }
 
   function addItem(control) {

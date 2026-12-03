@@ -5,7 +5,7 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 3 December 2026
 
-Releases `2026-12-03.1` to `2026-12-03.3`.
+Releases `2026-12-03.1` to `2026-12-03.4`.
 
 **New**
 - **Text size**: a menu beside Indent (the Aa button) sets the code text to Small, Normal, Large or
@@ -24,6 +24,8 @@ Releases `2026-12-03.1` to `2026-12-03.3`.
 **Fixed**
 - On a small phone (320 × 568), ⋮ More ran off the bottom of the screen, so its last items (Repair,
   Clear) couldn't be reached. Menus now end above the bottom of the screen and scroll.
+- In ⋮ More, Indent and Text size next to each other showed two dividers between them; they now
+  share one.
 
 **Behind the scenes**
 - `js/text-size.js` runs the Text size menu; the code's size lives in four CSS variables

@@ -134,6 +134,13 @@ test('on a small phone a long ⋮ stays on the screen and scrolls to its last it
   await page.click('#more-button');
   const menuBottom = await page.$eval('#more-menu', (menu) => menu.getBoundingClientRect().bottom);
   assert.ok(menuBottom <= 568, `the menu ends at ${menuBottom}`);
+  // Indent and Text size sit next to each other there, and share one divider
+  const kinds = await page.$$eval('#more-menu > *', (children) => children.map((child) => (
+    child.matches('.menu-divider') ? 'divider' : child.matches('.menu-heading') ? child.textContent : 'item')));
+  assert.ok(kinds.includes('Indent') && kinds.includes('Text size'), kinds.join(', '));
+  assert.notEqual(kinds[0], 'divider');
+  assert.notEqual(kinds.at(-1), 'divider');
+  assert.equal(kinds.some((kind, index) => kind === 'divider' && kinds[index + 1] === 'divider'), false, kinds.join(', '));
   await menuItem(page, 'Clear').click(); // Playwright scrolls it into view, as a finger would
   assert.equal(await fieldText(page), '');
 });
