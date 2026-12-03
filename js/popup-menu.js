@@ -23,6 +23,8 @@ export function createPopupMenu({ menu, button, anchor = button, onChoose }) {
     const anchorBox = anchor.getBoundingClientRect();
     const viewportWidth = document.documentElement.clientWidth;
     menu.style.top = `${anchorBox.bottom}px`;
+    // styles.css limits the menu to the room below this, so a long one scrolls instead of running off the screen
+    menu.style.setProperty('--menu-top', `${anchorBox.bottom}px`);
     // On the right half of the window the menu opens leftwards, so it never runs off the edge
     const opensLeftwards = anchorBox.left > viewportWidth / 2;
     menu.style.left = opensLeftwards ? 'auto' : `${anchorBox.left}px`;

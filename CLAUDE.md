@@ -38,7 +38,7 @@ Plain HTML, CSS and JavaScript modules, no build step, no server.
 - **Text size** is a menu beside Indent (Small · Normal · Large · Extra large), chosen on 3 December 2026; it sizes
   only the code (field, line numbers, tree), is remembered like the theme, and the head script applies it early.
 - **Menus** (Indent, Text size, the tree's levels, ⋮) are popovers made by `js/popup-menu.js`, not native `<select>`s,
-  so they look the same everywhere; a menu of choices ticks the current one.
+  so they look the same everywhere; a menu of choices ticks the current one, with the check on the right.
 - **Tree view**: one Expand all / Collapse all button with a ▾ beside it for a menu of levels (1 · 2 · 3 · All),
   chosen on 1 December 2026, and a search bar at its top (`/` jumps there) that shows only matching branches;
   Format, Minify, Stringify and Indent are disabled there.

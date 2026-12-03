@@ -516,6 +516,10 @@ button:disabled:hover {
 .menu {
   inset: auto;
   min-width: 160px;
+  /* The room below its button (js/popup-menu.js sets --menu-top), less the gap above and a margin below */
+  max-height: calc(100dvh - var(--menu-top, 0px) - var(--space-4) - var(--space-16));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin: var(--space-4) 0 0;
   padding: var(--space-4);
   border: var(--border-width) solid var(--border);
@@ -560,9 +564,20 @@ button:disabled:hover {
   text-transform: uppercase;
 }
 
-/* In a menu of choices, a check marks the chosen one; the others keep its space so the labels line up */
-.menu [aria-checked="false"] > .icon {
+/* In a menu of choices, a check on the right marks the chosen one (or a toggle that is on);
+   the others keep its space, so the menu doesn't change width */
+.menu-check {
+  margin-inline-start: auto;
+}
+
+.menu [aria-checked="false"] > .menu-check {
   visibility: hidden;
+}
+
+/* In ⋮ More, where other items start with an icon, the choices (Indent, Text size) start where the
+   other labels do */
+.menu:has(> [role="menuitem"] > .icon:first-child) > [role="menuitemradio"] {
+  padding-left: calc(var(--space-12) + var(--icon-size) + var(--space-8));
 }
 
 /* ---------- Segmented control: Text · Tree ---------- */

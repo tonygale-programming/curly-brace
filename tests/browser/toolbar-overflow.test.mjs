@@ -127,6 +127,17 @@ test('shortcuts still work for a button that is in ⋮', async () => {
   assert.match(await fieldText(page), /^"\{/);
 });
 
+test('on a small phone a long ⋮ stays on the screen and scrolls to its last item', async () => {
+  const { page } = site;
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.waitForFunction(() => !document.getElementById('indent-button').checkVisibility());
+  await page.click('#more-button');
+  const menuBottom = await page.$eval('#more-menu', (menu) => menu.getBoundingClientRect().bottom);
+  assert.ok(menuBottom <= 568, `the menu ends at ${menuBottom}`);
+  await menuItem(page, 'Clear').click(); // Playwright scrolls it into view, as a finger would
+  assert.equal(await fieldText(page), '');
+});
+
 test('in the tree view, Text · Tree and Expand all stay, and Wrap is not offered', async () => {
   const { page } = site;
   await page.click('#tree-tab');

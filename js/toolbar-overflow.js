@@ -10,7 +10,8 @@
  */
 import { createPopupMenu } from './popup-menu.js';
 
-const CHECK_ICON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>';
+// After the label, on the right of the item; styles.css hides it while the item is not chosen or on
+const CHECK_ICON = '<svg class="icon menu-check" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>';
 
 /**
  * @param container the group of buttons; on a phone its rows wrap
@@ -55,6 +56,7 @@ export function createToolbarOverflow({ container, moreButton, menu, maxRows, ph
     if (checked !== undefined) item.setAttribute('aria-checked', checked);
     if (iconHtml) item.insertAdjacentHTML('afterbegin', iconHtml);
     item.append(label);
+    if (checked !== undefined) item.insertAdjacentHTML('beforeend', CHECK_ICON);
     return item;
   }
 
@@ -83,7 +85,6 @@ export function createToolbarOverflow({ container, moreButton, menu, maxRows, ph
         label: choice.textContent.trim(),
         isDisabled: control.disabled,
         checked: choice.getAttribute('aria-checked'),
-        iconHtml: CHECK_ICON,
       }));
     }
     menu.append(createDivider());
@@ -100,7 +101,7 @@ export function createToolbarOverflow({ container, moreButton, menu, maxRows, ph
       label: control.textContent.trim(),
       isDisabled: Boolean(control.disabled),
       checked: isToggle ? control.getAttribute('aria-pressed') : undefined,
-      iconHtml: isToggle ? CHECK_ICON : control.querySelector('.icon')?.outerHTML,
+      iconHtml: control.querySelector('.icon')?.outerHTML, // a toggle's first icon is its "off" look
     }));
   }
 

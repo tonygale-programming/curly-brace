@@ -73,6 +73,19 @@ test('the size is remembered and applied before the page draws; Normal takes it 
   assert.equal(await fontSize(page, '#json-input'), '13px');
 });
 
+test('the check for the current size is on the right of its label', async () => {
+  const { page } = site;
+  await page.click('#text-size-button');
+  const layout = await page.$eval('#text-size-menu [aria-checked="true"]', (item) => {
+    const check = item.querySelector('.menu-check').getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(item.firstChild); // the label's text
+    return { checkLeft: check.left, labelRight: range.getBoundingClientRect().right, itemRight: item.getBoundingClientRect().right };
+  });
+  assert.ok(layout.checkLeft > layout.labelRight, `check at ${layout.checkLeft}, label ends at ${layout.labelRight}`);
+  assert.ok(layout.itemRight - (layout.checkLeft + 16) <= 16, 'the check sits at the right edge');
+});
+
 test('by keyboard, the menu opens on the current size', async () => {
   const { page } = site;
   await page.focus('#text-size-button');

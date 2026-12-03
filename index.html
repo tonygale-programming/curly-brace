@@ -7,7 +7,7 @@
        connect-src 'none' blocks fetch, XHR, WebSocket and beacons, so pasted JSON cannot leave
        the browser. The sha256 values allow exactly the two inline scripts below;
        scripts/release.py recalculates them, so never edit those scripts without running it. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-U45lIClJHBQtW1j8/EYUMdQC9c8piODLavK6+zoTdIA=' 'sha256-zVz3ZYJlLSsMz2cJdodySpYGPEcB+CRttBBsZIx1OlM='; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-U45lIClJHBQtW1j8/EYUMdQC9c8piODLavK6+zoTdIA=' 'sha256-L+MRcYSsFN2G/0DLtRXn3+m59w7Zq2J7Vbe/FtgUxvg='; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 
   <title>Curly Brace JSON Formatter</title>
   <meta name="description" content="Format, validate and repair JSON in your browser. Private: nothing you paste is uploaded, and it works offline.">
@@ -18,13 +18,13 @@
   <meta property="og:title" content="Curly Brace JSON Formatter">
   <meta property="og:description" content="Format, validate and repair JSON. Private: nothing you paste leaves your browser.">
   <meta property="og:url" content="https://tonygale-programming.github.io/curly-brace/">
-  <meta property="og:image" content="https://tonygale-programming.github.io/curly-brace/icons/preview.png?v=2026-12-03.2">
+  <meta property="og:image" content="https://tonygale-programming.github.io/curly-brace/icons/preview.png?v=2026-12-03.3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Icons and installing as an app -->
-  <link rel="icon" href="icons/icon.svg?v=2026-12-03.2" type="image/svg+xml">
+  <link rel="icon" href="icons/icon.svg?v=2026-12-03.3" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#e3e4e8" media="(prefers-color-scheme: light)">
@@ -50,33 +50,33 @@
   <!-- Every own file carries ?v=<release>. Browsers cache files for 10 minutes, so a new
        release needs new URLs or visitors get the new page with old styles or scripts.
        Run scripts/release.py before pushing: see "Releasing" in the README. -->
-  <link rel="stylesheet" href="styles.css?v=2026-12-03.2">
+  <link rel="stylesheet" href="styles.css?v=2026-12-03.3">
   <script type="importmap">
     {
       "imports": {
-        "./js/json-engine.js": "./js/json-engine.js?v=2026-12-03.2",
-        "./js/json-lines.js": "./js/json-lines.js?v=2026-12-03.2",
-        "./js/secret-detector.js": "./js/secret-detector.js?v=2026-12-03.2",
-        "./js/syntax-checker.js": "./js/syntax-checker.js?v=2026-12-03.2",
-        "./js/editor.js": "./js/editor.js?v=2026-12-03.2",
-        "./js/error-card.js": "./js/error-card.js?v=2026-12-03.2",
-        "./js/status-bar.js": "./js/status-bar.js?v=2026-12-03.2",
-        "./js/highlighter.js": "./js/highlighter.js?v=2026-12-03.2",
-        "./js/popup-menu.js": "./js/popup-menu.js?v=2026-12-03.2",
-        "./js/toolbar-overflow.js": "./js/toolbar-overflow.js?v=2026-12-03.2",
-        "./js/tree-panel.js": "./js/tree-panel.js?v=2026-12-03.2",
-        "./js/sort-memory.js": "./js/sort-memory.js?v=2026-12-03.2",
-        "./js/files.js": "./js/files.js?v=2026-12-03.2",
-        "./js/text-size.js": "./js/text-size.js?v=2026-12-03.2",
-        "./js/tree-search.js": "./js/tree-search.js?v=2026-12-03.2",
-        "./js/tree-view.js": "./js/tree-view.js?v=2026-12-03.2",
-        "./js/notifications.js": "./js/notifications.js?v=2026-12-03.2",
-        "./js/keyboard.js": "./js/keyboard.js?v=2026-12-03.2",
-        "./js/download.js": "./js/download.js?v=2026-12-03.2",
-        "./js/storage.js": "./js/storage.js?v=2026-12-03.2",
-        "./js/html.js": "./js/html.js?v=2026-12-03.2",
-        "./js/theme.js": "./js/theme.js?v=2026-12-03.2",
-        "./js/offline.js": "./js/offline.js?v=2026-12-03.2"
+        "./js/json-engine.js": "./js/json-engine.js?v=2026-12-03.3",
+        "./js/json-lines.js": "./js/json-lines.js?v=2026-12-03.3",
+        "./js/secret-detector.js": "./js/secret-detector.js?v=2026-12-03.3",
+        "./js/syntax-checker.js": "./js/syntax-checker.js?v=2026-12-03.3",
+        "./js/editor.js": "./js/editor.js?v=2026-12-03.3",
+        "./js/error-card.js": "./js/error-card.js?v=2026-12-03.3",
+        "./js/status-bar.js": "./js/status-bar.js?v=2026-12-03.3",
+        "./js/highlighter.js": "./js/highlighter.js?v=2026-12-03.3",
+        "./js/popup-menu.js": "./js/popup-menu.js?v=2026-12-03.3",
+        "./js/toolbar-overflow.js": "./js/toolbar-overflow.js?v=2026-12-03.3",
+        "./js/tree-panel.js": "./js/tree-panel.js?v=2026-12-03.3",
+        "./js/sort-memory.js": "./js/sort-memory.js?v=2026-12-03.3",
+        "./js/files.js": "./js/files.js?v=2026-12-03.3",
+        "./js/text-size.js": "./js/text-size.js?v=2026-12-03.3",
+        "./js/tree-search.js": "./js/tree-search.js?v=2026-12-03.3",
+        "./js/tree-view.js": "./js/tree-view.js?v=2026-12-03.3",
+        "./js/notifications.js": "./js/notifications.js?v=2026-12-03.3",
+        "./js/keyboard.js": "./js/keyboard.js?v=2026-12-03.3",
+        "./js/download.js": "./js/download.js?v=2026-12-03.3",
+        "./js/storage.js": "./js/storage.js?v=2026-12-03.3",
+        "./js/html.js": "./js/html.js?v=2026-12-03.3",
+        "./js/theme.js": "./js/theme.js?v=2026-12-03.3",
+        "./js/offline.js": "./js/offline.js?v=2026-12-03.3"
       }
     }
   </script>
@@ -109,17 +109,17 @@
         <button type="button" id="indent-button" class="menu-button" data-overflow="8" data-overflow-choices="indent-menu" popovertarget="indent-menu" aria-haspopup="menu"
           aria-label="Indent: 2 spaces" title="Indent" data-value="2"><span id="indent-label">2 spaces</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="menu" id="indent-menu" role="menu" aria-label="Indent" popover>
-          <button type="button" role="menuitemradio" aria-checked="true" data-value="2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>2 spaces</button>
-          <button type="button" role="menuitemradio" aria-checked="false" data-value="4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>4 spaces</button>
-          <button type="button" role="menuitemradio" aria-checked="false" data-value="tab"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>Tabs</button>
+          <button type="button" role="menuitemradio" aria-checked="true" data-value="2">2 spaces<svg class="icon menu-check" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="4">4 spaces<svg class="icon menu-check" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="tab">Tabs<svg class="icon menu-check" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg></button>
         </div>
         <button type="button" id="text-size-button" class="menu-button" data-overflow="4" data-overflow-choices="text-size-menu"
           popovertarget="text-size-menu" aria-haspopup="menu" aria-label="Text size: Normal" title="Text size"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="a-large-small"><path d="m15 16 2.536-7.328a1.02 1.02 1 0 1 1.928 0L22 16"/><path d="M15.697 14h5.606"/><path d="m2 16 4.039-9.69a.5.5 0 0 1 .923 0L11 16"/><path d="M3.304 13h6.392"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="menu" id="text-size-menu" role="menu" aria-label="Text size" popover>
-          <button type="button" role="menuitemradio" aria-checked="false" data-value="small"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>Small</button>
-          <button type="button" role="menuitemradio" aria-checked="true" data-value="normal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>Normal</button>
-          <button type="button" role="menuitemradio" aria-checked="false" data-value="large"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>Large</button>
-          <button type="button" role="menuitemradio" aria-checked="false" data-value="extra-large"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg>Extra large</button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="small">Small<svg class="icon menu-check" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg></button>
+          <button type="button" role="menuitemradio" aria-checked="true" data-value="normal">Normal<svg class="icon menu-check" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="large">Large<svg class="icon menu-check" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg></button>
+          <button type="button" role="menuitemradio" aria-checked="false" data-value="extra-large">Extra large<svg class="icon menu-check" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"/></svg></button>
         </div>
         <button type="button" id="sort-keys-button" data-overflow="6" aria-pressed="false"><svg class="icon when-off" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-down-a-z"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M20 8h-5"/><path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10"/><path d="M15 14h5l-5 6h5"/></svg><svg class="icon when-on" viewBox="0 0 24 24" aria-hidden="true" data-lucide="circle-check"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg>Sort keys</button>
       </div>
@@ -224,6 +224,6 @@
     integrity="sha384-ctyn1nJHmrUzPGMF/9OFj4kWb28qMVVUo8mxOFFsucMChxe5/pHDOpj/EKKPzQOG"></script>
 
   <!-- App code. Modules run after the page and the libraries above have loaded. -->
-  <script type="module" src="js/main.js?v=2026-12-03.2"></script>
+  <script type="module" src="js/main.js?v=2026-12-03.3"></script>
 </body>
 </html>

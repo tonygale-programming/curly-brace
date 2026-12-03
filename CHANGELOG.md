@@ -5,7 +5,7 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 3 December 2026
 
-Releases `2026-12-03.1` to `2026-12-03.2`.
+Releases `2026-12-03.1` to `2026-12-03.3`.
 
 **New**
 - **Text size**: a menu beside Indent (the Aa button) sets the code text to Small, Normal, Large or
@@ -15,6 +15,15 @@ Releases `2026-12-03.1` to `2026-12-03.2`.
   whichever of Format and Minify was pressed last, instead of always formatting. Someone who always
   minifies presses Minify once; it is remembered in this browser like the indent. Stringify and the
   Indent menu don't change it.
+
+**Changed**
+- In the menus (Indent, Text size, ⋮ More), the check that marks the current choice, or a toggle that
+  is on, now sits on the right of its label instead of the left. In ⋮, Sort keys and Wrap keep their
+  own icon on the left, so every label lines up.
+
+**Fixed**
+- On a small phone (320 × 568), ⋮ More ran off the bottom of the screen, so its last items (Repair,
+  Clear) couldn't be reached. Menus now end above the bottom of the screen and scroll.
 
 **Behind the scenes**
 - `js/text-size.js` runs the Text size menu; the code's size lives in four CSS variables
