@@ -359,9 +359,14 @@ button:focus-visible,
 summary:focus-visible,
 a:focus-visible,
 .file-button:focus-within,
-.tree-key:focus-visible {
+.tree [role="treeitem"]:focus-visible > .tree-key {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-width);
+}
+
+/* A tree row takes focus, but the ring goes round its key, as the selection does */
+.tree [role="treeitem"]:focus-visible {
+  outline: none;
 }
 
 /* Format: the main action, filled yellow (Tony's choice; the design system keeps yellow for "on" only) */
@@ -825,7 +830,7 @@ button:disabled:hover {
   border-radius: var(--radius-small);
   background: var(--surface);
   color: var(--text);
-  font: 400 12px/var(--code-line-height) var(--font-code);
+  font: 400 12px/20px var(--font-code); /* the card keeps its size; Text size is for the field and the tree */
 }
 
 .error-caret {
@@ -915,7 +920,8 @@ button:disabled:hover {
 
 /* The open/closed arrow takes the same 16px that leaf rows indent by, so keys line up */
 .tree summary::before {
-  content: "▸";
+  content: "▸"; /* for browsers without alt text in content (Firefox before 128), which skip the next line */
+  content: "▸" / ""; /* empty alt text: a screen reader hears "expanded" or "collapsed" instead */
   display: inline-block;
   width: var(--space-16);
   color: var(--text-muted);

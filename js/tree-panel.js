@@ -68,11 +68,14 @@ export function createTreePanel(elements, { getIndent }) {
     expandMenuButton.disabled = hasNothingToOpen;
   }
 
-  /** Selects a key that is clicked, or moved to with the keyboard. */
-  function selectKey(event) {
-    if (!event.target.classList.contains('tree-key')) return;
-    if (event.type === 'click') event.preventDefault(); // a click on a key selects it, without opening or closing
-    const selection = selectNode(root, event.target);
+  /** Selects the row of a clicked key, or a row that gets focus (a click on it, or the arrow keys). */
+  function selectRow(event) {
+    const { target } = event;
+    if (event.type === 'click') {
+      if (!target.classList.contains('tree-key')) return;
+      event.preventDefault(); // a click on a key selects it, without opening or closing
+    } else if (target.getAttribute('role') !== 'treeitem') return;
+    const selection = selectNode(target);
     if (!selection) return;
     selectedPath.textContent = selection.path;
     selectedValue = selection.value;
@@ -112,7 +115,8 @@ export function createTreePanel(elements, { getIndent }) {
 
   // Escape clears the search, then a second Escape leaves the box; ↓ goes to the first match in the tree
   function handleSearchKeys(event) {
-    if (event.key === 'ArrowDown') {
+    const isPlainKey = !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey && !event.isComposing;
+    if (event.key === 'ArrowDown' && isPlainKey) {
       event.preventDefault();
       if (searchTimer) draw(); // a search still waiting for the pause after typing
       treeKeyboard.focusFirstMatch();
@@ -136,8 +140,8 @@ export function createTreePanel(elements, { getIndent }) {
     searchInput.focus();
   });
   const treeKeyboard = setUpTreeKeyboard(root);
-  root.addEventListener('click', selectKey);
-  root.addEventListener('focusin', selectKey);
+  root.addEventListener('click', selectRow);
+  root.addEventListener('focusin', selectRow);
   copyPathButton.addEventListener('click', () => copyToClipboard(selectedPath.textContent, 'Copied path', selectedPath));
   copyValueButton.addEventListener('click', copyValue);
   expandToggle.addEventListener('click', toggleExpansion);

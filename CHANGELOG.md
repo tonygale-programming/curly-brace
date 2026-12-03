@@ -5,7 +5,7 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 3 December 2026
 
-Releases `2026-12-03.1` to `2026-12-03.5`.
+Releases `2026-12-03.1` to `2026-12-03.6`.
 
 **New**
 - **Keyboard navigation in the tree**: ↓ and ↑ move to the next or previous key, → opens a branch (and
@@ -32,13 +32,22 @@ Releases `2026-12-03.1` to `2026-12-03.5`.
   Clear) couldn't be reached. Menus now end above the bottom of the screen and scroll.
 - In ⋮ More, Indent and Text size next to each other showed two dividers between them; they now
   share one.
+- Tree keys, after a code review: ↓ from the search box skipped a match hidden in a closed branch,
+  which could leave the tree out of the Tab order; it now goes to the first match you can see.
+  Shift+↓ in the search box selects text again. Holding ↓ in a tree with 100,000 items no longer lags
+  (about 20 ms a step, was 75 ms). Screen readers now hear each row as one tree item, key and value,
+  without the drawn ▸ arrow.
+- The error card's code line kept its 12px text but took the line height of the chosen Text size;
+  it stays at 12px on 20px lines now.
 
 **Behind the scenes**
 - `js/text-size.js` runs the Text size menu; the code's size lives in four CSS variables
   (`--code-font-size`, `--code-line-height`, `--tree-line-height`, `--gutter-width`).
 - A menu that mixes buttons and choices (⋮ More) opens on its first item, not on a ticked choice.
 - `js/tree-keyboard.js` handles the arrow keys in the tree and between Text · Tree; it walks the tree
-  in the page itself, so search results and closed branches need nothing special.
+  in the page itself, so search results and closed branches need nothing special. The rows (a branch's
+  `<summary>`, or a leaf) are the treeitems that take focus; the Tab stop and the selected row are
+  remembered rather than searched for.
 
 ## 2 December 2026
 

@@ -22,6 +22,9 @@ const containerData = new WeakMap();
 // Row or <summary> element → the value it shows, for "Copy value"
 const rowValues = new WeakMap();
 
+// The highlighted row, whose path the path bar shows
+let selectedRow = null;
+
 // The search the tree is drawn with ({ needle, shownKeys } from findMatches), or null for the whole tree
 let activeSearch = null;
 
@@ -52,19 +55,14 @@ function markMatches(text) {
   return html + escapeHtml(text.slice(start));
 }
 
-/**
- * The key is what the keyboard moves between (tree-keyboard.js): a treeitem, and a Tab stop only for the top one.
- * aria-expanded is added for objects and arrays.
- */
-function keyHtml(key, isArrayIndex, depth) {
-  const treeItem = `role="treeitem" aria-level="${depth + 1}"`;
-  if (key === undefined) return `<span class="tree-key" tabindex="0" ${treeItem}>$</span> `;
+function keyHtml(key, isArrayIndex) {
+  if (key === undefined) return '<span class="tree-key">$</span> ';
 
   const label = isArrayIndex ? String(key) : JSON.stringify(key);
   const cssClass = isArrayIndex ? 'tree-key array-index' : 'tree-key';
   // Array positions are not searched, so they are never marked
   const labelHtml = isArrayIndex ? escapeHtml(label) : markMatches(label);
-  return `<span class="${cssClass}" tabindex="-1" ${treeItem}>${labelHtml}</span><span class="token-punctuation">: </span>`;
+  return `<span class="${cssClass}">${labelHtml}</span><span class="token-punctuation">: </span>`;
 }
 
 function primitiveHtml(value) {
@@ -74,25 +72,35 @@ function primitiveHtml(value) {
   return `<span class="token-number">${markMatches(getNumberText(value))}</span>`;
 }
 
-function containerSummaryHtml(key, value, isArrayIndex, depth) {
+function containerSummaryHtml(key, value, isArrayIndex) {
   const isArray = Array.isArray(value);
   const childCount = countChildren(value);
   const singular = isArray ? 'item' : 'key';
   const noun = childCount === 1 ? singular : `${singular}s`;
   const [openingBracket, closingBracket] = isArray ? ['[', ']'] : ['{', '}'];
 
-  return keyHtml(key, isArrayIndex, depth)
+  return keyHtml(key, isArrayIndex)
     + `<span class="token-punctuation">${openingBracket}</span>`
     + `<span class="child-count">${childCount} ${noun}</span>`
     + `<span class="token-punctuation">${closingBracket}</span>`;
 }
 
+/**
+ * Each row (a <summary> or a .tree-leaf) is a treeitem: what the keyboard moves between (tree-keyboard.js) and
+ * what a screen reader reads, key and value. Only one row is a Tab stop: the top one, until another is moved to.
+ */
+function makeTreeItem(row, depth) {
+  row.setAttribute('role', 'treeitem');
+  row.setAttribute('aria-level', String(depth + 1));
+  row.tabIndex = depth === 0 ? 0 : -1;
+}
+
 function createPrimitiveRow({ key, value, path, depth, isArrayIndex }) {
   const row = document.createElement('div');
   row.className = 'tree-leaf';
-  row.setAttribute('role', 'none');
+  makeTreeItem(row, depth);
   row.dataset.path = path;
-  row.innerHTML = keyHtml(key, isArrayIndex, depth) + primitiveHtml(value);
+  row.innerHTML = keyHtml(key, isArrayIndex) + primitiveHtml(value);
   rowValues.set(row, value);
   return row;
 }
@@ -100,13 +108,11 @@ function createPrimitiveRow({ key, value, path, depth, isArrayIndex }) {
 function createContainer({ key, value, path, depth, isArrayIndex }) {
   const container = document.createElement('details');
   const summary = document.createElement('summary');
-  // The key inside is what takes focus and tells a screen reader whether it is open
   container.setAttribute('role', 'none');
-  summary.setAttribute('role', 'none');
-  summary.tabIndex = -1;
+  makeTreeItem(summary, depth);
+  summary.setAttribute('aria-expanded', 'false');
   summary.dataset.path = path;
-  summary.innerHTML = containerSummaryHtml(key, value, isArrayIndex, depth);
-  summary.firstElementChild.setAttribute('aria-expanded', 'false');
+  summary.innerHTML = containerSummaryHtml(key, value, isArrayIndex);
   rowValues.set(summary, value);
   container.append(summary);
 
@@ -122,7 +128,7 @@ function createContainer({ key, value, path, depth, isArrayIndex }) {
   if (opensAtFirst) {
     renderChildren(container);
     container.open = true;
-    summary.firstElementChild.setAttribute('aria-expanded', 'true');
+    summary.setAttribute('aria-expanded', 'true');
   }
   return container;
 }
@@ -158,6 +164,7 @@ function renderChildren(container) {
 /** Draws the tree; with a search from findMatches, only the branches that lead to its matches. */
 export function renderTree(rootElement, data, search = null) {
   activeSearch = search?.needle ? search : null;
+  selectedRow = null;
   const rootNode = createNode({ key: undefined, value: data, path: '$', depth: 0, isArrayIndex: false });
   rootElement.replaceChildren(rootNode);
 }
@@ -195,15 +202,16 @@ export function expandToLevel(rootElement, level) {
 export function setBranchOpen(container, isOpen) {
   if (isOpen) renderChildren(container);
   container.open = isOpen;
-  container.querySelector(':scope > summary > .tree-key').setAttribute('aria-expanded', String(isOpen));
+  container.firstElementChild.setAttribute('aria-expanded', String(isOpen));
 }
 
-/** Highlights the row of a clicked key and returns { path, value }, or null if it has none. */
-export function selectNode(rootElement, keyElement) {
-  const row = keyElement.closest('[data-path]');
+/** Highlights the row of a clicked key, or of a row moved to, and returns { path, value }, or null if it has none. */
+export function selectNode(element) {
+  const row = element.closest('[data-path]');
   if (!row) return null;
 
-  rootElement.querySelectorAll('.selected').forEach((element) => element.classList.remove('selected'));
+  selectedRow?.classList.remove('selected'); // kept, not searched for: arrow keys select on every move
+  selectedRow = row;
   row.classList.add('selected');
   return { path: row.dataset.path, value: rowValues.get(row) };
 }
