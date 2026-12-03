@@ -40,7 +40,8 @@ Plain HTML, CSS and JavaScript modules, no build step, no server.
 - **Menus** (Indent, Text size, the tree's levels, ⋮) are popovers made by `js/popup-menu.js`, not native `<select>`s,
   so they look the same everywhere; a menu of choices ticks the current one, with the check on the right.
 - **Tree view**: one Expand all / Collapse all button with a ▾ beside it for a menu of levels (1 · 2 · 3 · All),
-  chosen on 1 December 2026, and a search bar at its top (`/` jumps there) that shows only matching branches;
+  chosen on 1 December 2026, and a search bar at its top (`/` jumps there, ↓ goes on to the first match) that shows
+  only matching branches; the arrow keys move through it like a file tree, and the tree is one Tab stop;
   Format, Minify, Stringify and Indent are disabled there.
 - **The field's text is kept for the open tab only** (sessionStorage); settings stay in localStorage.
 - **Tab icon**: Tony's yellow circle with a 2px outline (`icons/icon.svg`); the installed-app PNGs stay as they are.

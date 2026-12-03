@@ -52,14 +52,19 @@ function markMatches(text) {
   return html + escapeHtml(text.slice(start));
 }
 
-function keyHtml(key, isArrayIndex) {
-  if (key === undefined) return '<span class="tree-key" tabindex="0">$</span> ';
+/**
+ * The key is what the keyboard moves between (tree-keyboard.js): a treeitem, and a Tab stop only for the top one.
+ * aria-expanded is added for objects and arrays.
+ */
+function keyHtml(key, isArrayIndex, depth) {
+  const treeItem = `role="treeitem" aria-level="${depth + 1}"`;
+  if (key === undefined) return `<span class="tree-key" tabindex="0" ${treeItem}>$</span> `;
 
   const label = isArrayIndex ? String(key) : JSON.stringify(key);
   const cssClass = isArrayIndex ? 'tree-key array-index' : 'tree-key';
   // Array positions are not searched, so they are never marked
   const labelHtml = isArrayIndex ? escapeHtml(label) : markMatches(label);
-  return `<span class="${cssClass}" tabindex="0">${labelHtml}</span><span class="token-punctuation">: </span>`;
+  return `<span class="${cssClass}" tabindex="-1" ${treeItem}>${labelHtml}</span><span class="token-punctuation">: </span>`;
 }
 
 function primitiveHtml(value) {
@@ -69,24 +74,25 @@ function primitiveHtml(value) {
   return `<span class="token-number">${markMatches(getNumberText(value))}</span>`;
 }
 
-function containerSummaryHtml(key, value, isArrayIndex) {
+function containerSummaryHtml(key, value, isArrayIndex, depth) {
   const isArray = Array.isArray(value);
   const childCount = countChildren(value);
   const singular = isArray ? 'item' : 'key';
   const noun = childCount === 1 ? singular : `${singular}s`;
   const [openingBracket, closingBracket] = isArray ? ['[', ']'] : ['{', '}'];
 
-  return keyHtml(key, isArrayIndex)
+  return keyHtml(key, isArrayIndex, depth)
     + `<span class="token-punctuation">${openingBracket}</span>`
     + `<span class="child-count">${childCount} ${noun}</span>`
     + `<span class="token-punctuation">${closingBracket}</span>`;
 }
 
-function createPrimitiveRow({ key, value, path, isArrayIndex }) {
+function createPrimitiveRow({ key, value, path, depth, isArrayIndex }) {
   const row = document.createElement('div');
   row.className = 'tree-leaf';
+  row.setAttribute('role', 'none');
   row.dataset.path = path;
-  row.innerHTML = keyHtml(key, isArrayIndex) + primitiveHtml(value);
+  row.innerHTML = keyHtml(key, isArrayIndex, depth) + primitiveHtml(value);
   rowValues.set(row, value);
   return row;
 }
@@ -94,8 +100,13 @@ function createPrimitiveRow({ key, value, path, isArrayIndex }) {
 function createContainer({ key, value, path, depth, isArrayIndex }) {
   const container = document.createElement('details');
   const summary = document.createElement('summary');
+  // The key inside is what takes focus and tells a screen reader whether it is open
+  container.setAttribute('role', 'none');
+  summary.setAttribute('role', 'none');
+  summary.tabIndex = -1;
   summary.dataset.path = path;
-  summary.innerHTML = containerSummaryHtml(key, value, isArrayIndex);
+  summary.innerHTML = containerSummaryHtml(key, value, isArrayIndex, depth);
+  summary.firstElementChild.setAttribute('aria-expanded', 'false');
   rowValues.set(summary, value);
   container.append(summary);
 
@@ -111,6 +122,7 @@ function createContainer({ key, value, path, depth, isArrayIndex }) {
   if (opensAtFirst) {
     renderChildren(container);
     container.open = true;
+    summary.firstElementChild.setAttribute('aria-expanded', 'true');
   }
   return container;
 }
@@ -128,6 +140,7 @@ function renderChildren(container) {
   const isArray = Array.isArray(value);
   const childList = document.createElement('div');
   childList.className = 'tree-children';
+  childList.setAttribute('role', 'group');
 
   const keys = activeSearch?.shownKeys.get(value) ?? Object.keys(value);
   for (const key of keys) {
@@ -176,6 +189,13 @@ export function expandToLevel(rootElement, level) {
     nodesOnThisLevel = nodesOnNextLevel;
   }
   return true;
+}
+
+/** Opens or closes a branch now, drawing its children first, so the keyboard can move into them straight away. */
+export function setBranchOpen(container, isOpen) {
+  if (isOpen) renderChildren(container);
+  container.open = isOpen;
+  container.querySelector(':scope > summary > .tree-key').setAttribute('aria-expanded', String(isOpen));
 }
 
 /** Highlights the row of a clicked key and returns { path, value }, or null if it has none. */

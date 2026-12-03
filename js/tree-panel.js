@@ -2,13 +2,14 @@
  * The tree view and its controls: showing the tree for the current JSON, searching it, selecting a key,
  * the path bar with Copy path and Copy value, and the Expand all / Collapse all button with its
  * menu of levels (1, 2, 3, All).
- * The tree itself is drawn by tree-view.js.
+ * The tree itself is drawn by tree-view.js; the arrow keys move through it with tree-keyboard.js.
  */
 import { renderTree, expandToLevel, selectNode, EXPAND_ALL_LIMIT } from './tree-view.js';
 import { stringifyJson } from './json-engine.js';
 import { showToast, copyToClipboard } from './notifications.js';
 import { createPopupMenu } from './popup-menu.js';
 import { findMatches } from './tree-search.js';
+import { setUpTreeKeyboard } from './tree-keyboard.js';
 
 const SEARCH_DELAY_MS = 150; // wait for a pause in typing before searching a big file
 
@@ -51,6 +52,8 @@ export function createTreePanel(elements, { getIndent }) {
 
   /** Draws the whole tree, or with search text only the branches that lead to a match. */
   function draw() {
+    clearTimeout(searchTimer);
+    searchTimer = undefined;
     const query = searchInput.value.trim();
     const search = query ? findMatches(shownData, query) : null;
     renderTree(root, shownData, search);
@@ -65,9 +68,10 @@ export function createTreePanel(elements, { getIndent }) {
     expandMenuButton.disabled = hasNothingToOpen;
   }
 
+  /** Selects a key that is clicked, or moved to with the keyboard. */
   function selectKey(event) {
     if (!event.target.classList.contains('tree-key')) return;
-    event.preventDefault();
+    if (event.type === 'click') event.preventDefault(); // a click on a key selects it, without opening or closing
     const selection = selectNode(root, event.target);
     if (!selection) return;
     selectedPath.textContent = selection.path;
@@ -106,8 +110,14 @@ export function createTreePanel(elements, { getIndent }) {
     draw();
   }
 
-  // Escape clears the search, then a second Escape leaves the box
+  // Escape clears the search, then a second Escape leaves the box; ↓ goes to the first match in the tree
   function handleSearchKeys(event) {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (searchTimer) draw(); // a search still waiting for the pause after typing
+      treeKeyboard.focusFirstMatch();
+      return;
+    }
     if (event.key !== 'Escape') return;
     event.preventDefault();
     if (searchInput.value) clearSearch();
@@ -125,10 +135,9 @@ export function createTreePanel(elements, { getIndent }) {
     clearSearch();
     searchInput.focus();
   });
+  const treeKeyboard = setUpTreeKeyboard(root);
   root.addEventListener('click', selectKey);
-  root.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') selectKey(event);
-  });
+  root.addEventListener('focusin', selectKey);
   copyPathButton.addEventListener('click', () => copyToClipboard(selectedPath.textContent, 'Copied path', selectedPath));
   copyValueButton.addEventListener('click', copyValue);
   expandToggle.addEventListener('click', toggleExpansion);

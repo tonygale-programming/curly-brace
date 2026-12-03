@@ -15,6 +15,7 @@ import { createEditor } from './editor.js';
 import { createErrorCard } from './error-card.js';
 import { createStatusBar } from './status-bar.js';
 import { createTreePanel } from './tree-panel.js';
+import { setUpTabKeys, showTabStop } from './tree-keyboard.js';
 import { createPopupMenu } from './popup-menu.js';
 import { createToolbarOverflow } from './toolbar-overflow.js';
 import { createTextSizeControl } from './text-size.js';
@@ -404,6 +405,7 @@ function showView(view) {
 
   elements.textTab.setAttribute('aria-selected', String(!isTree));
   elements.treeTab.setAttribute('aria-selected', String(isTree));
+  showTabStop([elements.textTab, elements.treeTab]);
   elements.editor.hidden = isTree;
   elements.wrapButton.hidden = isTree; // the tree's Expand / Collapse takes its place
   treePanel.setVisible(isTree);
@@ -466,6 +468,11 @@ const SHORTCUTS = [
   { group: 'View', label: 'Show shortcuts', button: elements.shortcutsButton,
     run: () => elements.shortcutsDialog.showModal(), notWhileTyping: true,
     keys: [{ key: '?', character: '?' }] },
+  // Shown in the shortcuts window only; tree-keyboard.js handles them while a key in the tree has focus
+  { group: 'Tree', label: 'Next or previous key', keys: [{ key: '↓' }, { key: '↑' }] },
+  { group: 'Tree', label: 'Open, or go into a branch', keys: [{ key: '→' }] },
+  { group: 'Tree', label: 'Close, or go up to the branch', keys: [{ key: '←' }] },
+  { group: 'Tree', label: 'First or last key', keys: [{ key: 'Home' }, { key: 'End' }] },
 ];
 
 /* ---------- Events ---------- */
@@ -499,6 +506,7 @@ function bindEvents() {
 
   elements.textTab.addEventListener('click', () => showView('text'));
   elements.treeTab.addEventListener('click', () => showView('tree'));
+  setUpTabKeys([elements.textTab, elements.treeTab], { onChoose: (tab) => tab.click() });
   elements.downloadButton.addEventListener('click', downloadField);
   elements.copyButton.addEventListener('click', copyField);
   elements.themeButton.addEventListener('click', toggleTheme);

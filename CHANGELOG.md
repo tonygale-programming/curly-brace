@@ -5,9 +5,15 @@ then changes behind the scenes. Release versions match the `?v=` value in `index
 
 ## 3 December 2026
 
-Releases `2026-12-03.1` to `2026-12-03.4`.
+Releases `2026-12-03.1` to `2026-12-03.5`.
 
 **New**
+- **Keyboard navigation in the tree**: ↓ and ↑ move to the next or previous key, → opens a branch (and
+  then goes into it), ← closes it (or goes up to the branch it is in), Home and End go to the first and
+  last key, and Enter opens or closes. Moving selects the key, so Copy path and Copy value work right
+  away. ↓ in the search box goes to the first match. ← and → also switch between Text and Tree. The keys
+  are listed in the shortcuts window. The tree is now one Tab stop instead of one per key, and screen
+  readers hear it as a tree, with each key's level, whether it is open, and its value.
 - **Text size**: a menu beside Indent (the Aa button) sets the code text to Small, Normal, Large or
   Extra large: the field, its line numbers and the tree; the buttons stay as they are. It is remembered
   in this browser and applied before the page draws, so the text never jumps. On a phone it is in ⋮ More.
@@ -31,6 +37,8 @@ Releases `2026-12-03.1` to `2026-12-03.4`.
 - `js/text-size.js` runs the Text size menu; the code's size lives in four CSS variables
   (`--code-font-size`, `--code-line-height`, `--tree-line-height`, `--gutter-width`).
 - A menu that mixes buttons and choices (⋮ More) opens on its first item, not on a ticked choice.
+- `js/tree-keyboard.js` handles the arrow keys in the tree and between Text · Tree; it walks the tree
+  in the page itself, so search results and closed branches need nothing special.
 
 ## 2 December 2026
 

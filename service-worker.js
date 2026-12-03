@@ -6,7 +6,7 @@
  * Each release gets its own cache, and older caches are deleted when it takes over.
  */
 
-const RELEASE = '2026-12-03.4';
+const RELEASE = '2026-12-03.5';
 const CACHE_PREFIX = 'curly-brace-';
 const CACHE_NAME = `${CACHE_PREFIX}${RELEASE}`;
 const OLD_CACHE_PREFIX = 'brace-'; // caches from before the rename to Curly Brace
@@ -28,6 +28,7 @@ const VERSIONED_FILES = [
   'js/highlighter.js',
   'js/text-size.js',
   'js/tree-search.js',
+  'js/tree-keyboard.js',
   'js/tree-view.js',
   'js/popup-menu.js',
   'js/toolbar-overflow.js',
